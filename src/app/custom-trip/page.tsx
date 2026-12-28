@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { CustomTripWizard, type BuilderOption } from "@/components/booking-forms";
 import { availableServicesForBuilder } from "@/lib/actions/booking";
@@ -96,6 +97,11 @@ export default async function CustomTripPage() {
           locale === "ta"
             ? "படி 1 தங்குமிடம் → படி 2 படகு/பரிசல் → படி 3 மசாஜ் → படி 4 உணவு → படி 5 மீன் → படி 6 செயல்பாடுகள் → படி 7 கூடுதல் சேவைகள் → படி 8 மதிப்பாய்வு & முன்பணம். ஒரே முன்பதிவு, ஒரே QR டிக்கெட்."
             : "Step 1 stay → Step 2 boat/coracle → Step 3 massage → Step 4 food → Step 5 fish → Step 6 activities → Step 7 add-ons → Step 8 review & pay advance. One booking, one QR ticket."
+        }
+        action={
+          <Link href="/" className="btn-3d btn-3d-glass rounded-full border border-white/45 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20">
+            🌊 {locale === "ta" ? "3D முகப்புக்குத் திரும்பு" : "Back to 3D home"}
+          </Link>
         }
       />
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-10">

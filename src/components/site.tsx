@@ -6,7 +6,7 @@ import { SERVICE_CATEGORIES } from "@/lib/format";
 import { getSiteContent } from "@/lib/content";
 import { LanguageToggle } from "./language-toggle";
 
-export async function SiteHeader() {
+export async function SiteHeader({ overlay = false }: { overlay?: boolean } = {}) {
   const [session, locale, tc, content] = await Promise.all([getSession(), getLocale(), getT(), getSiteContent()]);
 
   const links: { href: string; key: Parameters<typeof tc>[0] }[] = [
@@ -21,7 +21,7 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className={overlay ? "site-header-overlay absolute inset-x-0 top-0 z-40 border-b border-white/10 bg-slate-950/30 text-white backdrop-blur-md" : "sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur"}>
       <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-3 sm:gap-3 sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-700 text-lg text-white">🌊</span>

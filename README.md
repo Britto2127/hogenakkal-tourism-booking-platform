@@ -68,11 +68,16 @@ already in `package.json` (three.js for WebGL, CSS transforms for cards).
 
 ### Interactive 3D world + experience videos (Tideline-style)
 - `src/components/explore-3d.tsx`: real-time Three.js Hogenakkal gorge
-  (falls, river, coracles, trees, mist) on the homepage. Drag to look
-  around with inertia, Morning/Sunset/Night buttons relight the whole
-  scene, and hotspot buttons jump to the coracle / fish fry & curry /
-  massage / stay video sections. Poster fallback if WebGL fails;
-  static frame under `prefers-reduced-motion`.
+  (falls, river, coracles, trees, mist) as the **full-screen (100svh)
+  homepage opening** under a glass overlay header, with rising title,
+  camera push-in, drag to look around with inertia,
+  Morning/Sunset/Night buttons relighting the whole scene, hotspot
+  buttons jumping to the coracle / fish fry & curry / massage / stay
+  video sections, and a Watch film toggle that swaps in the cinematic
+  hero video (canvas rendering pauses while it plays). Poster fallback
+  if WebGL fails; static frame under `prefers-reduced-motion`.
+- Guided journey strip on home: 1 Explore the falls -> 2 Choose your
+  experience -> 3 See it before you book (video panels) -> 4 Book.
 - `src/components/video-panel.tsx`: `ExperienceVideo` (plays only while
   on screen, poster + reduced-motion safe), `ExperiencePanel` home
   sections, and `PageVideoHero` header bands. Videos in

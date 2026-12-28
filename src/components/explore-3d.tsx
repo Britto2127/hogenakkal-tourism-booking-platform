@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type TimeMode = "morning" | "sunset" | "night";
 
@@ -14,6 +14,9 @@ export type Explore3DLabels = {
   food: string;
   massage: string;
   stay: string;
+  watchFilm?: string;
+  explore3d?: string;
+  scroll?: string;
 };
 
 const MODES: Record<
@@ -44,12 +47,31 @@ const MODES: Record<
  * Canvas is decorative; all controls are real buttons/links outside it.
  * WebGL failure or reduced-motion leaves the poster + controls usable.
  */
-export function Explore3D({ labels }: { labels: Explore3DLabels }) {
+export function Explore3D({
+  labels,
+  variant = "section",
+  filmSrc,
+  children,
+}: {
+  labels: Explore3DLabels;
+  variant?: "section" | "hero";
+  filmSrc?: string;
+  children?: ReactNode;
+}) {
+  const isHero = variant === "hero";
   const hostRef = useRef<HTMLDivElement>(null);
   const modeRef = useRef<TimeMode>("morning");
   const applyModeRef = useRef<((mode: TimeMode) => void) | null>(null);
   const [mode, setMode] = useState<TimeMode>("morning");
   const [ready, setReady] = useState(false);
+  const [film, setFilm] = useState(false);
+  const filmRef = useRef(false);
+  const toggleFilm = () => {
+    setFilm((v) => {
+      filmRef.current = !v;
+      return !v;
+    });
+  };
 
   const chooseMode = (next: TimeMode) => {
     setMode(next);
@@ -83,7 +105,7 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
       const scene = new THREE.Scene();
       scene.fog = new THREE.Fog(0x9fd8cf, 19, 46);
       const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 90);
-      camera.position.set(0, 1.8, 12.5);
+      camera.position.set(0, 2.6, 18);
       renderer.setClearColor(0x000000, 0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, finePointer ? 1.75 : 1.5));
       renderer.domElement.setAttribute("aria-hidden", "true");
@@ -380,8 +402,11 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
         const idle = reducedMotion ? 0 : Math.sin(t * 0.16) * 0.045;
         world.rotation.y = view.yaw + view.parX * 0.08 + idle;
         world.rotation.x = view.pitch + view.parY * 0.03;
+        const intro = reducedMotion ? 1 : Math.min(1, t / 2.6);
+        const ease = 1 - Math.pow(1 - intro, 3);
+        camera.position.z = 18 - ease * 5.5;
         camera.position.x = view.parX * 0.7 + Math.sin(view.yaw) * 2.2;
-        camera.position.y = 1.8 - view.parY * 0.35 + (reducedMotion ? 0 : Math.sin(t * 0.35) * 0.09);
+        camera.position.y = 2.6 - ease * 0.8 - view.parY * 0.35 + (reducedMotion ? 0 : Math.sin(t * 0.35) * 0.09);
         camera.lookAt(0.8, -0.4, -4);
         for (const sheet of falls.children) {
           const material = (sheet as import("three").Mesh).material as import("three").MeshBasicMaterial;
@@ -405,7 +430,7 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
       };
       const loop = () => {
         if (!running) return;
-        renderFrame();
+        if (!filmRef.current) renderFrame();
         raf = requestAnimationFrame(loop);
       };
       const setRunning = (next: boolean) => {
@@ -456,12 +481,19 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
     };
   }, []);
 
-  const hotspots = [
-    { label: labels.coracle, icon: "🚣", href: "#experience-coracle", className: "left-[58%] top-[62%]" },
-    { label: labels.food, icon: "🍽️", href: "#experience-food", className: "left-[16%] top-[58%] hidden sm:inline-flex" },
-    { label: labels.massage, icon: "💆", href: "#experience-massage", className: "left-[78%] top-[34%] hidden md:inline-flex" },
-    { label: labels.stay, icon: "🏠", href: "#experience-stay", className: "left-[10%] top-[30%]" },
-  ];
+  const hotspots = isHero
+    ? [
+        { label: labels.coracle, icon: "🚣", href: "#experience-coracle", className: "left-[66%] top-[66%]" },
+        { label: labels.food, icon: "🍽️", href: "#experience-food", className: "left-[84%] top-[46%] hidden sm:inline-flex" },
+        { label: labels.massage, icon: "💆", href: "#experience-massage", className: "left-[60%] top-[30%] hidden md:inline-flex" },
+        { label: labels.stay, icon: "🏠", href: "#experience-stay", className: "left-[86%] top-[74%] hidden lg:inline-flex" },
+      ]
+    : [
+        { label: labels.coracle, icon: "🚣", href: "#experience-coracle", className: "left-[58%] top-[62%]" },
+        { label: labels.food, icon: "🍽️", href: "#experience-food", className: "left-[16%] top-[58%] hidden sm:inline-flex" },
+        { label: labels.massage, icon: "💆", href: "#experience-massage", className: "left-[78%] top-[34%] hidden md:inline-flex" },
+        { label: labels.stay, icon: "🏠", href: "#experience-stay", className: "left-[10%] top-[30%]" },
+      ];
   const modeButtons: { key: TimeMode; label: string; icon: string }[] = [
     { key: "morning", label: labels.morning, icon: "☀️" },
     { key: "sunset", label: labels.sunset, icon: "🌅" },
@@ -471,7 +503,10 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
   return (
     <div
       data-explore-3d
-      className="explore-3d relative isolate h-[520px] cursor-grab touch-pan-y select-none overflow-hidden rounded-[2rem] shadow-2xl active:cursor-grabbing sm:h-[580px]"
+      data-fullscreen-hero={isHero || undefined}
+      className={`explore-3d relative isolate cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing ${
+        isHero ? "h-[100svh] min-h-[640px] w-full" : "h-[520px] rounded-[2rem] shadow-2xl sm:h-[580px]"
+      }`}
       style={{ background: MODES[mode].sky, transition: "background 0.8s ease" }}
     >
       {/* Poster fallback until WebGL is ready / if it fails */}
@@ -483,9 +518,25 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
         className={`absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}
       />
       <div ref={hostRef} aria-hidden="true" className="hero-3d-canvas pointer-events-none absolute inset-0 z-[1]" />
+      {film && filmSrc ? (
+        <video
+          src={filmSrc}
+          poster="/images/hogenakkal-hero-3d-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover"
+        />
+      ) : null}
+      {isHero ? <div className="home-hero-scrim pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" /> : null}
+      {children}
 
       {/* Time of day */}
-      <div className="absolute right-4 top-4 z-[3] flex gap-1.5 rounded-full bg-slate-950/45 p-1.5 backdrop-blur" role="group" aria-label="Time of day">
+      <div className={`absolute right-4 z-[4] flex gap-1.5 rounded-full bg-slate-950/45 p-1.5 backdrop-blur ${isHero ? "top-28 sm:top-24" : "top-4"}`} role="group" aria-label="Time of day">
         {modeButtons.map((b) => (
           <button
             key={b.key}
@@ -501,21 +552,40 @@ export function Explore3D({ labels }: { labels: Explore3DLabels }) {
         ))}
       </div>
 
+      {isHero && filmSrc ? (
+        <button
+          type="button"
+          onClick={toggleFilm}
+          aria-pressed={film}
+          className="absolute bottom-16 right-4 z-[4] rounded-full bg-white/92 px-4 py-2 text-xs font-bold text-slate-900 shadow-xl backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {film ? `🌊 ${labels.explore3d ?? "Explore in 3D"}` : `🎬 ${labels.watchFilm ?? "Watch film"}`}
+        </button>
+      ) : null}
+
       {/* Hotspots */}
       {hotspots.map((h) => (
         <Link
           key={h.href}
           href={h.href}
-          className={`hotspot-3d absolute z-[3] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-xl ring-1 ring-white/60 backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${h.className}`}
+          className={`hotspot-3d absolute z-[4] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-xl ring-1 ring-white/60 backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${h.className}`}
         >
           <span className="hotspot-dot" aria-hidden="true" />
           <span aria-hidden="true">{h.icon}</span> {h.label}
         </Link>
       ))}
 
-      <p className="pointer-events-none absolute bottom-4 left-1/2 z-[3] -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/50 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur">
+      <p className="pointer-events-none absolute bottom-4 left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/50 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur">
         ↔ {labels.drag}
       </p>
+      {isHero && labels.scroll ? (
+        <Link
+          href="#journey"
+          className="absolute bottom-4 left-4 z-[4] inline-flex items-center gap-2 rounded-full bg-slate-950/50 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur transition hover:bg-slate-950/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {labels.scroll} <span className="scroll-cue" aria-hidden="true">↓</span>
+        </Link>
+      ) : null}
     </div>
   );
 }

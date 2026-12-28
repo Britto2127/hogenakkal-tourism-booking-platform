@@ -7,7 +7,6 @@ import { listCottages, listFishShops, listPackages, platformStats } from "@/lib/
 import { SERVICE_CATEGORIES, inr } from "@/lib/format";
 import { getLocale, getT } from "@/lib/locale";
 import { getSiteContent } from "@/lib/content";
-import { HeroMedia } from "@/components/hero-media";
 import { TiltCard } from "@/components/tilt-card";
 import { Explore3D } from "@/components/explore-3d";
 import { ExperiencePanel } from "@/components/video-panel";
@@ -30,54 +29,64 @@ export default async function HomePage() {
     .map((p) => ({ name: p.name, tierName: p.tierName, slug: p.slug, features: p.features ?? [] }));
 
   return (
-    <div className="home-page min-h-screen">
-      <SiteHeader />
+    <div className="home-page relative min-h-screen">
+      <SiteHeader overlay />
 
-      {/* ============================ HERO ============================ */}
-      <section className="home-hero relative isolate flex overflow-hidden bg-[#173c3b] text-white">
-        {/* Cinematic 3D hero video at full opacity (poster shows first /
-            for reduced-motion). The earlier Three.js Hero3D overlay was
-            removed so the falls/coracles don't double up; card tilt 3D
-            below remains. Component kept in src/components/hero-3d.tsx. */}
-        <HeroMedia
-          src={content.hero.image}
-          alt={bi(content.hero.title)}
-          poster="/images/hogenakkal-hero-3d-poster.jpg"
-          className="absolute inset-0 z-0 h-full w-full"
-        />
-        <div className="home-hero-scrim pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
-
-        <div className="relative z-[2] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
-          <div className="hero-copy-3d max-w-4xl">
-          <span className="reveal reveal-1 inline-flex border-l-2 border-amber-300 pl-3 text-xs font-semibold uppercase text-white">
-            {bi(content.hero.badge)}
-          </span>
-          <h1 className="reveal reveal-2 mt-5 max-w-4xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-            {bi(content.hero.title)}
-          </h1>
-          <p className="reveal reveal-3 mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            {bi(content.hero.subtitle)}
-          </p>
-          <div className="reveal reveal-4 mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/packages"
-              data-cursor-label="BOOK"
-              className="home-cta home-cta-primary btn-3d rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <span>{bi(content.hero.ctaPrimary)}</span>
-              <span className="home-cta-icon" aria-hidden="true">↗</span>
-            </Link>
-            <Link
-              href="/custom-trip"
-              data-cursor-label="PLAN"
-              className="home-cta home-cta-secondary btn-3d btn-3d-glass rounded-full border border-white/45 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <span>{bi(content.hero.ctaSecondary)}</span>
-              <span className="home-cta-arrow" aria-hidden="true">→</span>
-            </Link>
+      {/* ===== FULL-SCREEN 3D OPENING (Tideline-style) =====
+          Real-time Three.js Hogenakkal world fills the first screen:
+          drag to look around, Morning/Sunset/Night relights the scene,
+          hotspots jump to experiences, Watch film swaps in the hero
+          video. Poster shows until WebGL is ready / if it fails. */}
+      <section aria-label={tc("explore3d.title")} className="relative">
+        <Explore3D
+          variant="hero"
+          filmSrc={content.hero.image.endsWith(".mp4") ? content.hero.image : "/images/hogenakkal-hero-3d.mp4"}
+          labels={{
+            drag: tc("explore3d.drag"),
+            morning: tc("explore3d.morning"),
+            sunset: tc("explore3d.sunset"),
+            night: tc("explore3d.night"),
+            coracle: tc("exp.coracle.title"),
+            food: tc("exp.food.title"),
+            massage: tc("exp.massage.title"),
+            stay: tc("exp.stay.title"),
+            watchFilm: tc("explore3d.watchFilm"),
+            explore3d: tc("explore3d.explore3d"),
+            scroll: tc("hero.scroll"),
+          }}
+        >
+          <div className="pointer-events-none relative z-[3] mx-auto flex h-full w-full max-w-7xl items-center px-5 pb-24 pt-36 sm:px-8 lg:px-10">
+            <div className="hero-copy-3d hero-title-rise max-w-3xl text-white">
+              <span className="inline-flex border-l-2 border-amber-300 pl-3 text-xs font-semibold uppercase tracking-wide text-white">
+                {bi(content.hero.badge)}
+              </span>
+              <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                {bi(content.hero.title)}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+                {bi(content.hero.subtitle)}
+              </p>
+              <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/packages"
+                  data-cursor-label="BOOK"
+                  className="home-cta home-cta-primary btn-3d inline-flex items-center rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <span>{bi(content.hero.ctaPrimary)}</span>
+                  <span className="home-cta-icon" aria-hidden="true">↗</span>
+                </Link>
+                <Link
+                  href="/custom-trip"
+                  data-cursor-label="PLAN"
+                  className="home-cta home-cta-secondary btn-3d btn-3d-glass inline-flex items-center rounded-full border border-white/45 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <span>{bi(content.hero.ctaSecondary)}</span>
+                  <span className="home-cta-arrow" aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
           </div>
-          </div>
-        </div>
+        </Explore3D>
       </section>
 
       <section className="stats-slab bg-white" aria-label={tc("home.trust1.title")}>
@@ -100,28 +109,41 @@ export default async function HomePage() {
 
       <main className="mx-auto max-w-7xl space-y-16 px-4 py-14">
 
-        {/* ============ INTERACTIVE 3D WORLD (Tideline-style) ============ */}
+        {/* ============ GUIDED JOURNEY: explore -> choose -> see -> book ============ */}
         <Reveal>
-          <section aria-label={tc("explore3d.title")}>
-            <SectionTitle title={tc("explore3d.title")} subtitle={tc("explore3d.subtitle")} />
-            <Explore3D
-              labels={{
-                drag: tc("explore3d.drag"),
-                morning: tc("explore3d.morning"),
-                sunset: tc("explore3d.sunset"),
-                night: tc("explore3d.night"),
-                coracle: tc("exp.coracle.title"),
-                food: tc("exp.food.title"),
-                massage: tc("exp.massage.title"),
-                stay: tc("exp.stay.title"),
-              }}
-            />
+          <section id="journey" aria-label={tc("journey.title")} className="scroll-mt-24">
+            <SectionTitle title={tc("journey.title")} subtitle={tc("journey.subtitle")} />
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { n: "1", icon: "🌊", title: tc("journey.step1.title"), body: tc("journey.step1.body"), href: "#journey" },
+                { n: "2", icon: "🚣", title: tc("journey.step2.title"), body: tc("journey.step2.body"), href: "#experience-coracle" },
+                { n: "3", icon: "🎬", title: tc("journey.step3.title"), body: tc("journey.step3.body"), href: "#experiences" },
+                { n: "4", icon: "🎟️", title: tc("journey.step4.title"), body: tc("journey.step4.body"), href: "/packages" },
+              ].map((step) => (
+                <li key={step.n}>
+                  <TiltCard className="h-full rounded-3xl">
+                    <Link
+                      href={step.href}
+                      className="depth-card group block h-full rounded-3xl border border-slate-200 bg-white p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    >
+                      <span className="tilt-layer-md inline-grid h-11 w-11 place-items-center rounded-2xl bg-teal-700 text-lg text-white" aria-hidden="true">
+                        {step.icon}
+                      </span>
+                      <span className="ml-3 text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600">{step.n} / 4</span>
+                      <h3 className="tilt-layer-sm mt-4 font-bold text-slate-900">{step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.body}</p>
+                      <span className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-teal-700 group-hover:underline">→</span>
+                    </Link>
+                  </TiltCard>
+                </li>
+              ))}
+            </ol>
           </section>
         </Reveal>
 
         {/* ================= 3D VIDEO EXPERIENCES ================= */}
         <Reveal>
-          <section className="space-y-8">
+          <section id="experiences" className="scroll-mt-24 space-y-8">
             <SectionTitle title={tc("exp.title")} subtitle={tc("exp.subtitle")} />
             <ExperiencePanel
               id="experience-coracle"

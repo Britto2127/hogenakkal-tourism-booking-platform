@@ -23,9 +23,14 @@ export default async function PackagesPage() {
         title="Premium Hogenakkal packages"
         subtitle="Admin-built bundles that combine cottages, boats, coracle rides, oil massage, food preparation, restaurants and approved activities — with backend-calculated pricing."
         action={
-          <Link href="/packages/compare" className="btn-3d rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300">
-            Compare tiers →
-          </Link>
+          <span className="flex flex-wrap gap-3">
+            <Link href="/packages/compare" className="btn-3d rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300">
+              Compare tiers →
+            </Link>
+            <Link href="/" className="btn-3d btn-3d-glass rounded-full border border-white/45 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20">
+              🌊 Back to 3D home
+            </Link>
+          </span>
         }
       />
       <main className="mx-auto max-w-7xl space-y-12 px-4 py-10">
