@@ -1,0 +1,1927 @@
+{
+  "version": 3,
+  "routes": [
+    {
+      "src": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$",
+      "headers": {
+        "Location": "/$1"
+      },
+      "status": 308,
+      "continue": true
+    },
+    {
+      "src": "/_next/__private/trace",
+      "dest": "/404",
+      "status": 404,
+      "continue": true
+    },
+    {
+      "src": "/404/?",
+      "status": 404,
+      "continue": true,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate"
+        }
+      ]
+    },
+    {
+      "src": "/500",
+      "status": 500,
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "00eaa39c400f5002e0286b9afc500d7346985f5e0d"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/auth.ts#logoutAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40eff63d56baeb6933381baf796750522906f2d942"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/auth.ts#vendorOnboardingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60d887135d7b3e8afb369a113292c7e9aed9eebb6e"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/auth.ts#registerAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60e9c44cfdafd61882e4172709adca3043790e72f6"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/auth.ts#loginAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "006e461214faf99f4ffc3c89694eb150b1244fdefc"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#businessRules"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "009a939f5f25b4c09847651801dc51ec8cb35c7a72"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#generateSettlementsAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "00f47da0f199b2f6efbcb37236a6a6de80a9c830e9"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#listGovTickets"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "400a6657845fdb3bbb98e9312c40ceba351d2eb218"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#saveContentAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40397b7620673a760e0f2da2ed063dbc7d3f307031"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#refundAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "403bbbe22fbdfcacc5e4454918dd19bb88b02f5a11"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#savePricingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4049c834bd57caef5940bb386ee7cfd8efb6ee857f"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#approveActivityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "405a7a8171f679239fc8ccbc1bae1005ebf61acd1f"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setPackageStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "406adf8e0ecc0f95fdcef2c73d93097cc3fdb655f7"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setActivityCommissionAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "406c16fe45b40587010a9aa4f6dc225e6d6c29f756"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setVendorStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "406c8d7643265a9a75ec6bb999593accdded79bc24"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setCottageStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "406e51bdfaf6169b51846f91b5a497646cf93227ec"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setUserStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "407002a9a5e1c35da503164e6013636bdc550137c3"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#saveSettingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4075c4ae40dcd5ef4d0d105eed861bf58c2f776a1f"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#saveCouponAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "407815079f3d3d5039ac9710fca894a6e09294d3ed"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setVehicleCommissionAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40794f6f2738accddbf72ff9f8669f648b624f5448"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setFishShopStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40827916a881c9f188b5c3da599face348868c2a0d"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#saveTierAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40a4f38bca41d18ec1c276b45b84dd225d5eb7fda4"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setCabStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40aa1b8e8da6146facd77c6c9a5b4b8792962a75db"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#bulkCommissionAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40afb1e817ad808e8e6aa80599d7f8f0d162b91135"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#settleVendorAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40b85dc0b1c8bdb3921c5c29e2a42ff2eada514545"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#updateServiceStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40de18e1eb791437887d64cfcca3521e1ac078ec6e"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setGovTicketAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40f926f649f32f7cd8c1fca47bc1ec35291894813c"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setVendorBillingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40fbcbec80640f553289eeb7848af58e292db40843"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#setAdminAvailabilityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60b24fcdd0522d0f6d9b3ef23beb1303ca2c406ecd"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/admin.ts#savePackageAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "006ed77aaa3e8ae13474b19e36fb3b41f2382eca2f"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#serviceCountSummary"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "00b5ecc22d20858710f998879dfdf37a3bdabe6bc4"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#availableServicesForBuilder"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "00f0e789dcd710df59f899e377f7b4782e17ec8913"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#releaseExpiredHoldsAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4023a49cc3b7e2c84f30f563da3394b4204f1708a1"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#cancelBookingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "404963357ce42cada3bc6249cedea1b0212143cc44"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#payBalanceAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4051f96d3867647b8a6d07d23aab478b2a1f2272f5"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#releaseHoldAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "407821958a75caecd2e0a88fe7250313c61507769c"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#govTicketFor"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4095d90bb61fc792141520fa068d0df221ddbe4d73"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#payAdvanceAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "409dc5991a573e6fc8f7d5d5fda15b56d87a2b5704"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#refundBookingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40e668fadbc5d0b5fe8cdd4d81a7fec4018fa95b09"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#reviewAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60802c23f7e962ed80b8a08c33aad601e3043f8a3a"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#bookPackageAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "6087918a8f73c6fac42eeaa5895a6c3d20c0085edf"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#bookServiceAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60d0f2a45a7844d0a0de83a9d6f1a808f8f820faaa"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#bookCustomTripAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "70a20a422cde53e9d270d82698e0dc929a6d9a5d5e"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#quoteCustomTripAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "70c61be3f267e6a41b5ebba9cc5528f72a35b80030"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/booking.ts#resolveService"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "00bbf077bb5c712868dfbaf6a43f099cf169ad8d79"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#vendorCancelSubscriptionAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "402963b21dc0094f55afd7f227cd7513c15528618a"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#verifyQrAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4029e67b49da8b19155a4de59e1ecebf54bc894401"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#updateItemStatusAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "402d15a1fd606a50c64e2c39778102501549507d43"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveActivityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40315b1c2779fd4dc59b1206ad6a2e5678f8afd0f9"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#deleteVehicleAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "403621862068a71c26324fe111dad7f3d295012204"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveFishItemAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "403e0a6ea4121d06a329e4c5d07bb32d48141003e8"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveCottageUnitAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4056aa4fc135cfe291df3791be15b7afd1e52ee020"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#deleteFishItemAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40706d5c0c7910444e41d5607fada06622a30b6e87"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveHotelAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4074c5687f26da92332e3d0e5963c256785faeca32"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#toggleBoatAvailabilityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40786c2b9c2c211a6e2281329dfa714a6faed501bc"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#toggleActivityAvailabilityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40809671303ef04844355cca636edc8b8de336c59b"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#toggleVehicleAvailabilityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4088b6eaa627e5844517bbf07924f2290397ceb30d"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveVehicleAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "408c992eac3c3e8453323a813d8f14a333ec0283d8"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#toggleCottageUnitAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "408d119660a7ed1ab42a6dfcf78e48b716a549193e"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#updateVendorPricingAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4090d42fd145d4122557a98e130634ad22afd974aa"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#vendorSubscribeAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "409240d7c4e60f3c8f54130734a2eecb38183a1e1b"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#updateVendorBillingModelAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "409561996022c250eaa41acd7f809f51f15e3f8731"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#assignDriverAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40b955cc287a6ab5fa012c99b0eae4880dddfb3fcf"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveMassageAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40ba31bca9261b19f0ec5c60d7f27c221fc89bd6c7"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveBoatAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40be4dd81da022a7739c4be3a055d966104d1cf70b"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#deleteCottageUnitAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40c6c37e9b13b2a131f3c49d6b8353f63191edea16"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#advanceTripAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40cc1b30f55117bc2c5aea6fb93b71823ef39e3909"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveFoodAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40d590005aa42c9a7b7d28de186db6dc319ef32f84"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#verifyTripOtpAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40d8bd87d6ac8f4a42d10bf206339d72ebe06f3a71"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#toggleFishAvailabilityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40d99e863d7e156502164f2bb15b76510d4a9dc595"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#toggleCabAvailabilityAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40dae9766982b543d6047c93b2071784b9337c8f70"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveHotelRoomAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "601cf391212127fc36327e81ceecd4bfa980bef0d1"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveCottageAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60965a4a98ec352ce5f35bcb13812e08ba3792e1fd"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveFishShopAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "60bff628d62419b42027776bd31dead774588d40c7"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/lib/actions/vendor.ts#saveCabProviderAction"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "40ec67ba5de2f06fe93df31196b9e01c91ece63b5d"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/app/vendor/cab/page.tsx#anonymous_fn"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "4085edc5627a7eccfc6d52666e09c1ed327b769ab0"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/app/vendor/cottage/page.tsx#anonymous_fn"
+        }
+      ]
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "408e687c954c2675214d8d2fecea721469b670af4c"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "src/app/vendor/fish-shop/page.tsx#anonymous_fn"
+        }
+      ]
+    },
+    {
+      "src": "/(?<path>.+?)(?:/)?$",
+      "dest": "/$path.segments/$segmentPath.segment.rsc",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        },
+        {
+          "type": "header",
+          "key": "next-router-prefetch",
+          "value": "1"
+        },
+        {
+          "type": "header",
+          "key": "next-router-segment-prefetch",
+          "value": "/(?<segmentPath>.+)"
+        }
+      ],
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/?$",
+      "dest": "/index.segments/$segmentPath.segment.rsc",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        },
+        {
+          "type": "header",
+          "key": "next-router-prefetch",
+          "value": "1"
+        },
+        {
+          "type": "header",
+          "key": "next-router-segment-prefetch",
+          "value": "/(?<segmentPath>.+)"
+        }
+      ],
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/index.rsc",
+      "headers": {
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!.+\\.rsc).+?)(?:/)?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/$1.rsc",
+      "headers": {
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/index(\\.action|\\.rsc)",
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/\\.prefetch\\.rsc$",
+      "dest": "/__index.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.prefetch\\.rsc$",
+      "dest": "/$1.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/\\.rsc$",
+      "dest": "/index.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.rsc$",
+      "dest": "/$1.rsc",
+      "check": true
+    },
+    {
+      "handle": "resource"
+    },
+    {
+      "src": "/.*",
+      "status": 404
+    },
+    {
+      "handle": "miss"
+    },
+    {
+      "src": "/_next/static/.+",
+      "status": 404,
+      "check": true,
+      "dest": "/_next/static/not-found.txt",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "src": "^/(?<path>.+)(?<rscSuffix>\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/$path.rsc",
+      "check": true
+    },
+    {
+      "handle": "rewrite"
+    },
+    {
+      "src": "^/(?<path>.+)(?<rscSuffix>\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/$path.rsc",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/admin/packages/(?<nxtPid>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/admin/packages/[id]$rscSuffix?nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/admin/packages/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/admin/packages/[id]?nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/bookings/(?<nxtPreference>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/bookings/[reference]$rscSuffix?nxtPreference=$nxtPreference",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/bookings/(?<nxtPreference>[^/]+?)(?:/)?$",
+      "dest": "/bookings/[reference]?nxtPreference=$nxtPreference",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/bookings/(?<nxtPreference>[^/]+?)/payment(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/bookings/[reference]/payment$rscSuffix?nxtPreference=$nxtPreference",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/bookings/(?<nxtPreference>[^/]+?)/payment(?:/)?$",
+      "dest": "/bookings/[reference]/payment?nxtPreference=$nxtPreference",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/packages/(?<nxtPslug>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/packages/[slug]$rscSuffix?nxtPslug=$nxtPslug",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/packages/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/packages/[slug]?nxtPslug=$nxtPslug",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/cabs/(?<nxtPid>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/services/cabs/[id]$rscSuffix?nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/cabs/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/services/cabs/[id]?nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/fish\\-shops/(?<nxtPid>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/services/fish-shops/[id]$rscSuffix?nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/fish\\-shops/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/services/fish-shops/[id]?nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/(?<nxtPtype>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/services/[type]$rscSuffix?nxtPtype=$nxtPtype",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/(?<nxtPtype>[^/]+?)(?:/)?$",
+      "dest": "/services/[type]?nxtPtype=$nxtPtype",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/(?<nxtPtype>[^/]+?)/(?<nxtPid>[^/]+?)(?<rscSuffix>\\.rsc|\\.prefetch\\.rsc|\\.segments/.+\\.segment\\.rsc)(?:/)?$",
+      "dest": "/services/[type]/[id]$rscSuffix?nxtPtype=$nxtPtype&nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "src": "^/services/(?<nxtPtype>[^/]+?)/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/services/[type]/[id]?nxtPtype=$nxtPtype&nxtPid=$nxtPid",
+      "check": true,
+      "override": true
+    },
+    {
+      "handle": "hit"
+    },
+    {
+      "src": "/_next/static/(?:[^/]+/pages|pages|chunks|runtime|css|image|media|GATXDXso\\-o9hvkHToGgq9)/.+",
+      "headers": {
+        "cache-control": "public,max-age=31536000,immutable"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/index(?:/)?",
+      "headers": {
+        "x-matched-path": "/"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/((?!index$).*?)(?:/)?",
+      "headers": {
+        "x-matched-path": "/$1"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "src": "/.*",
+      "dest": "/404",
+      "status": 404,
+      "headers": {
+        "x-next-error-status": "404"
+      }
+    },
+    {
+      "src": "/.*",
+      "dest": "/500",
+      "status": 500,
+      "headers": {
+        "x-next-error-status": "500"
+      }
+    }
+  ],
+  "images": {
+    "domains": [],
+    "sizes": [
+      640,
+      750,
+      828,
+      1080,
+      1200,
+      1920,
+      2048,
+      3840,
+      32,
+      48,
+      64,
+      96,
+      128,
+      256,
+      384
+    ],
+    "qualities": [
+      75
+    ],
+    "remotePatterns": [],
+    "localPatterns": [
+      {
+        "pathname": "^(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$))(?:(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$)).)*?)\\/?)$",
+        "search": ""
+      }
+    ],
+    "minimumCacheTTL": 14400,
+    "formats": [
+      "image/webp"
+    ],
+    "dangerouslyAllowSVG": false,
+    "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;",
+    "contentDispositionType": "attachment"
+  },
+  "overrides": {
+    "404.html": {
+      "path": "404",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "500.html": {
+      "path": "500",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "404.rsc.json": {
+      "path": "404.rsc",
+      "contentType": "application/json"
+    },
+    "404.segments/_tree.segment.rsc.json": {
+      "path": "404.segments/_tree.segment.rsc",
+      "contentType": "application/json"
+    },
+    "500.rsc.json": {
+      "path": "500.rsc",
+      "contentType": "application/json"
+    },
+    "500.segments/_tree.segment.rsc.json": {
+      "path": "500.segments/_tree.segment.rsc",
+      "contentType": "application/json"
+    },
+    "_next/static/not-found.txt": {
+      "contentType": "text/plain"
+    }
+  },
+  "framework": {
+    "slug": "nextjs",
+    "version": "16.2.6"
+  },
+  "crons": []
+}

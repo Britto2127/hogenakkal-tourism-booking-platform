@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Kendai Fish</title>
+  <desc id="desc">Fresh river fish from the Kaveri displayed in a local market basket.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#dfefff"/>
+      <stop offset="100%" stop-color="#f3f2d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <path d="M0 570 C220 520, 400 550, 600 605 S980 660, 1200 630 L1200 800 L0 800 Z" fill="#64a8ab"/>
+  <path d="M0 650 C260 630, 450 710, 640 700 S970 640, 1200 670 L1200 800 L0 800 Z" fill="#43687d"/>
+  <g transform="translate(0 15)">
+    <path d="M300 540 C350 470, 430 420, 520 425 C620 430, 700 500, 760 540 C690 582, 640 610, 520 620 C410 610, 350 580, 300 540 Z" fill="#dd9155"/>
+    <path d="M340 560 C390 500, 440 470, 520 470 C610 470, 680 520, 720 560 C650 610, 600 634, 520 640 C420 630, 380 610, 340 560 Z" fill="#f0b36d"/>
+    <g>
+      <path d="M430 450 C487 392, 540 386, 600 420 C553 438, 500 455, 430 450 Z" fill="#f7d58d"/>
+      <path d="M410 452 C370 430, 335 440, 300 470 C344 485, 388 470, 410 452 Z" fill="#d57d4a"/>
+      <path d="M620 420 C662 388, 705 392, 760 438 C715 457, 666 455, 620 420 Z" fill="#d57d4a"/>
+      <path d="M520 460 C560 420, 610 420, 664 468 C622 490, 580 490, 520 460 Z" fill="#f6c669"/>
+      <circle cx="475" cy="446" r="8" fill="#cf7c50"/>
+      <circle cx="610" cy="440" r="8" fill="#cf7c50"/>
+    </g>
+    <path d="M520 510 L560 620" stroke="#c5784f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M600 510 L635 620" stroke="#c5784f" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g opacity="0.72">
+    <path d="M160 200 L250 110 L352 200" fill="#a9c59f"/>
+    <path d="M850 210 L980 120 L1090 220" fill="#9cc5b1"/>
+  </g>
+  <circle cx="170" cy="140" r="42" fill="#fff3b7" opacity="0.8"/>
+</svg>

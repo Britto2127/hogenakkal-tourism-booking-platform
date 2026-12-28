@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Traditional Oil Massage</title>
+  <desc id="desc">Traditional Hogenakkal massage treatment in a calm scenic setting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ece7d8"/>
+      <stop offset="100%" stop-color="#d7f0ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <path d="M0 580 C200 540, 360 555, 580 620 S930 670, 1200 620 L1200 800 L0 800 Z" fill="#7ab8a3"/>
+  <path d="M0 640 C260 620, 420 700, 610 705 S920 620, 1200 650 L1200 800 L0 800 Z" fill="#4d7f7a"/>
+  <g transform="translate(0 5)">
+    <ellipse cx="610" cy="330" rx="150" ry="170" fill="#eec8a7"/>
+    <circle cx="610" cy="185" r="80" fill="#dcb18a"/>
+    <path d="M555 250 C565 295, 565 335, 610 350 C655 335, 655 295, 665 250" fill="#bcbec9" opacity="0.35"/>
+    <path d="M515 430 C540 510, 575 600, 610 610 C645 600, 680 510, 705 430" fill="#d9bd91"/>
+    <path d="M540 345 L505 470 L540 515 L575 420 Z" fill="#f0d3a1"/>
+    <path d="M680 345 L715 470 L680 515 L645 420 Z" fill="#f0d3a1"/>
+    <path d="M585 300 C598 320, 608 325, 620 300" stroke="#9f7b5f" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M640 300 C653 320, 662 325, 675 300" stroke="#9f7b5f" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M605 270 C622 286, 628 286, 646 270" stroke="#9f7b5f" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+  <g opacity="0.7">
+    <path d="M190 250 L315 166 L428 250" fill="#9ec5bf"/>
+    <path d="M760 245 L860 160 L980 245" fill="#a4c5c6"/>
+  </g>
+  <circle cx="210" cy="150" r="52" fill="#fff0bf" opacity="0.8"/>
+  <path d="M470 235 C500 170, 548 150, 610 150 C670 150, 720 168, 750 235" fill="none" stroke="#f0ebde" stroke-width="20" stroke-linecap="round" opacity="0.8"/>
+  <path d="M505 215 C558 250, 596 275, 610 305 C626 280, 666 250, 720 215" fill="none" stroke="#8a9fc7" stroke-width="14" stroke-linecap="round" opacity="0.46"/>
+</svg>

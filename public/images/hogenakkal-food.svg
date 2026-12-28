@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Hogenakkal Food</title>
+  <desc id="desc">River-side local food platter and scenic Hogenakkal setting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f7d49d"/>
+      <stop offset="100%" stop-color="#f0f7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <path d="M0 570 C200 510, 370 510, 580 590 S980 650, 1200 590 L1200 800 L0 800 Z" fill="#6bb0a7"/>
+  <path d="M0 660 C260 620, 440 700, 620 700 S970 620, 1200 660 L1200 800 L0 800 Z" fill="#4d877f"/>
+  <ellipse cx="600" cy="440" rx="260" ry="120" fill="#f9f7ef"/>
+  <ellipse cx="600" cy="440" rx="300" ry="140" fill="none" stroke="#d5b98c" stroke-width="10"/>
+  <g transform="translate(0 10)">
+    <rect x="470" y="360" width="260" height="115" rx="18" fill="#f3b65e"/>
+    <circle cx="515" cy="405" r="38" fill="#f4d79c"/>
+    <circle cx="600" cy="405" r="38" fill="#f4d79c"/>
+    <circle cx="685" cy="405" r="38" fill="#f4d79c"/>
+    <circle cx="548" cy="485" r="32" fill="#c6673d"/>
+    <circle cx="652" cy="485" r="32" fill="#c6673d"/>
+    <path d="M430 365 Q600 320 770 365" fill="none" stroke="#df8c4f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M470 515 C510 560, 540 570, 600 570 C670 570, 700 560, 720 515" fill="none" stroke="#7a5442" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(0 20)">
+    <path d="M185 540 C210 470, 260 420, 330 410 C265 455, 240 495, 220 555 Z" fill="#fff9f4" opacity="0.9"/>
+    <path d="M980 530 C960 470, 905 425, 835 420 C910 470, 945 505, 975 570 Z" fill="#fff9f4" opacity="0.9"/>
+  </g>
+  <path d="M180 210 L262 130 L300 190 L250 255 Z" fill="#81b19b" opacity="0.8"/>
+  <path d="M900 220 L990 120 L1050 230 L980 280 Z" fill="#83a99c" opacity="0.7"/>
+  <circle cx="160" cy="150" r="50" fill="#fef1b9" opacity="0.8"/>
+</svg>

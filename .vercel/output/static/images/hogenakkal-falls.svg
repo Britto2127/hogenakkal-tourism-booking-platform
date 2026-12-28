@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Hogenakkal Falls</title>
+  <desc id="desc">Scenic Hogenakkal waterfall landscape with river, hills, and mist.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#dff8ff"/>
+      <stop offset="55%" stop-color="#bfe5f8"/>
+      <stop offset="100%" stop-color="#f6e7c8"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#58d4ff"/>
+      <stop offset="100%" stop-color="#0d7db5"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="900" cy="120" r="70" fill="#fff8ba" opacity="0.9"/>
+  <path d="M0 420 L180 250 L310 380 L480 220 L660 420 L830 210 L960 330 L1160 250 L1200 420 L1200 800 L0 800 Z" fill="#7caa84"/>
+  <path d="M0 520 L210 430 L420 520 L620 440 L780 520 L910 470 L1040 530 L1200 490 L1200 800 L0 800 Z" fill="#4f8b66" opacity="0.9"/>
+  <path d="M0 550 L1200 550 L1200 800 L0 800 Z" fill="#2b7eb8" opacity="0.2"/>
+  <path d="M0 560 C200 540, 260 600, 340 620 S520 640, 640 620 S850 540, 1200 600 L1200 800 L0 800 Z" fill="url(#river)"/>
+  <path d="M530 180 L650 760 L770 180 Z" fill="#dfeef7" opacity="0.85"/>
+  <path d="M680 190 C640 250, 600 300, 520 360 C480 400, 450 460, 470 530 C500 470, 530 420, 570 390 C610 360, 650 335, 690 285 C720 260, 730 230, 680 190 Z" fill="#eaf7ff" opacity="0.9"/>
+  <path d="M620 240 L770 410 L635 760 L565 760 L535 385 Z" fill="#b7d9f7" opacity="0.75"/>
+  <path d="M470 260 C520 230, 575 230, 620 255 L620 470 C555 440, 500 420, 470 450 Z" fill="#dff6ff"/>
+  <path d="M620 255 C700 315, 760 360, 820 450 C714 470, 640 470, 610 560 C584 500, 570 460, 620 255 Z" fill="#bce8ff" opacity="0.8"/>
+  <g opacity="0.45">
+    <path d="M320 275 C430 260, 500 280, 560 320" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <path d="M290 290 C380 275, 470 290, 540 330" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M610 200 C660 165, 720 190, 750 240 C790 220, 820 220, 860 250 C845 310, 820 350, 760 350 C720 350, 680 325, 640 290 Z" fill="#dfeeff" opacity="0.7"/>
+  <path d="M610 220 C640 180, 700 170, 740 220 C770 205, 790 230, 820 250 C770 265, 735 278, 690 300 C660 280, 630 250, 610 220 Z" fill="#f7fbff" opacity="0.9"/>
+  <rect x="0" y="550" width="1200" height="250" fill="#0d5a6e" opacity="0.18"/>
+  <path d="M0 610 C120 600, 220 625, 340 645 S640 690, 800 660 S980 610, 1200 630 L1200 800 L0 800 Z" fill="#1d5a7d" opacity="0.7"/>
+  <path d="M0 640 C220 620, 410 695, 600 700 S930 650, 1200 690 L1200 800 L0 800 Z" fill="#0d4e67" opacity="0.8"/>
+  <path d="M200 260 L420 120 L520 260 Z" fill="#7b9d62" opacity="0.45"/>
+  <path d="M800 250 L1015 120 L1150 250 Z" fill="#799a72" opacity="0.25"/>
+  <path d="M0 0 L1200 0 L1200 800 L0 800 Z" fill="url(#mist)"/>
+</svg>
