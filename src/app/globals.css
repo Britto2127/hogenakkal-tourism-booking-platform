@@ -364,3 +364,233 @@ html[data-cursor-choice="sky"] .appearance-color-sky .appearance-color-check {
     display: none !important;
   }
 }
+
+/* ================================================================== */
+/* 3D design upgrade: depth, tilt cards, parallax polish               */
+/* ================================================================== */
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+/* Layered, soft depth shadow that reads as elevation in both themes */
+.depth-shadow {
+  box-shadow:
+    0 1px 2px rgba(8, 47, 46, 0.08),
+    0 10px 24px -12px rgba(8, 47, 46, 0.28),
+    0 32px 56px -28px rgba(8, 47, 46, 0.38);
+}
+
+html[data-theme="dark"] .depth-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 12px 28px -12px rgba(0, 0, 0, 0.65),
+    0 36px 64px -30px rgba(0, 0, 0, 0.8);
+}
+
+/* Raised panel with a subtle top-light gradient edge */
+.section-depth {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 24px 48px -28px rgba(8, 47, 46, 0.4);
+}
+
+html[data-theme="dark"] .section-depth {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* ---- Tilt cards (see src/components/tilt-card.tsx) ---- */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 1.5rem;
+}
+
+.tilt-card:hover {
+  transition-duration: 0.12s;
+  will-change: transform;
+}
+
+/* Keyboard users: gentle lift, child link keeps its own focus ring */
+.tilt-card:focus-within {
+  transform: perspective(1100px) translateY(-4px);
+}
+
+.tilt-card a:focus-visible,
+.tilt-card button:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    560px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.06) 42%,
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+}
+
+/* Inner layers float above the card surface while tilting */
+.tilt-layer-sm {
+  transform: translateZ(22px);
+  transform-style: preserve-3d;
+}
+
+.tilt-layer-md {
+  transform: translateZ(38px);
+  transform-style: preserve-3d;
+}
+
+.tilt-layer-lg {
+  transform: translateZ(54px);
+  transform-style: preserve-3d;
+}
+
+/* The card surface itself gets a deeper shadow as it tilts/lifts */
+.tilt-card > :first-child {
+  box-shadow:
+    0 2px 6px rgba(8, 47, 46, 0.08),
+    0 22px 44px -22px rgba(8, 47, 46, 0.42);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.tilt-card:hover > :first-child {
+  box-shadow:
+    0 4px 10px rgba(8, 47, 46, 0.1),
+    0 36px 64px -28px rgba(8, 47, 46, 0.55);
+}
+
+html[data-theme="dark"] .tilt-card > :first-child {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 24px 48px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* ---- 3D-feeling primary buttons ---- */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+    0 14px 28px -12px rgba(180, 83, 9, 0.65);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px) rotateX(6deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+    0 22px 36px -14px rgba(180, 83, 9, 0.7);
+}
+
+.btn-3d:active {
+  transform: translateY(1px) rotateX(0deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 8px 18px -10px rgba(180, 83, 9, 0.6);
+}
+
+.btn-3d-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 16px 32px -14px rgba(3, 20, 19, 0.75);
+}
+
+.btn-3d-glass:hover {
+  transform: translateY(-3px) rotateX(6deg);
+}
+
+/* Hero headline floats above the 3D scene */
+.hero-copy-3d {
+  transform-style: preserve-3d;
+  text-shadow: 0 2px 24px rgba(4, 24, 23, 0.45);
+}
+
+.hero-copy-3d h1 {
+  transform: translateZ(34px);
+}
+
+/* Stats strip reads as a raised slab */
+.stats-slab {
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 26px 44px -30px rgba(8, 47, 46, 0.5);
+}
+
+/* ---- About gallery: staggered 3D photo stack ---- */
+.gallery-3d {
+  perspective: 1100px;
+}
+
+.gallery-3d > * {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-3d > *:nth-child(1) { transform: rotateY(-7deg) rotateX(3deg) translateZ(0); }
+.gallery-3d > *:nth-child(2) { transform: rotateY(6deg) rotateX(2deg) translateZ(26px); }
+.gallery-3d > *:nth-child(3) { transform: rotateY(-5deg) rotateX(-2deg) translateZ(14px); }
+.gallery-3d > *:nth-child(4) { transform: rotateY(8deg) rotateX(-3deg) translateZ(38px); }
+
+.gallery-3d > *:hover,
+.gallery-3d > *:focus-within {
+  transform: rotateY(0deg) rotateX(0deg) translateZ(48px) translateY(-4px);
+}
+
+.gallery-3d img {
+  box-shadow: 0 22px 40px -20px rgba(8, 47, 46, 0.55);
+}
+
+/* Trust panel: layered glow + raised columns */
+.trust-depth {
+  background:
+    radial-gradient(720px 300px at 12% -10%, rgba(20, 184, 166, 0.32), transparent 62%),
+    radial-gradient(640px 280px at 92% 115%, rgba(245, 158, 11, 0.22), transparent 60%),
+    #0f172a;
+  box-shadow: 0 34px 64px -34px rgba(2, 12, 20, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card:focus-within,
+  .gallery-3d > *,
+  .gallery-3d > *:hover,
+  .btn-3d:hover,
+  .btn-3d-glass:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .tilt-glare {
+    display: none;
+  }
+  .tilt-layer-sm,
+  .tilt-layer-md,
+  .tilt-layer-lg,
+  .hero-copy-3d h1 {
+    transform: none;
+  }
+}

@@ -8,6 +8,8 @@ import { SERVICE_CATEGORIES, inr } from "@/lib/format";
 import { getLocale, getT } from "@/lib/locale";
 import { getSiteContent } from "@/lib/content";
 import { HeroMedia } from "@/components/hero-media";
+import { Hero3D } from "@/components/hero-3d";
+import { TiltCard } from "@/components/tilt-card";
 
 export default async function HomePage() {
   const [packages, cottages, stats, locale, tc, content] = await Promise.all([
@@ -37,10 +39,11 @@ export default async function HomePage() {
           alt={bi(content.hero.title)}
           className="falls-photo absolute inset-0 z-0 h-full w-full opacity-75"
         />
-        <div className="home-hero-scrim absolute inset-0 z-[1]" aria-hidden="true" />
+        <Hero3D className="absolute inset-0 z-[1]" />
+        <div className="home-hero-scrim pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" />
 
-        <div className="relative z-[2] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
-          <div className="max-w-4xl">
+        <div className="relative z-[3] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
+          <div className="hero-copy-3d max-w-4xl">
           <span className="reveal reveal-1 inline-flex border-l-2 border-amber-300 pl-3 text-xs font-semibold uppercase text-white">
             {bi(content.hero.badge)}
           </span>
@@ -54,7 +57,7 @@ export default async function HomePage() {
             <Link
               href="/packages"
               data-cursor-label="BOOK"
-              className="home-cta home-cta-primary rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="home-cta home-cta-primary btn-3d rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <span>{bi(content.hero.ctaPrimary)}</span>
               <span className="home-cta-icon" aria-hidden="true">↗</span>
@@ -62,7 +65,7 @@ export default async function HomePage() {
             <Link
               href="/custom-trip"
               data-cursor-label="PLAN"
-              className="home-cta home-cta-secondary rounded-full border border-white/45 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="home-cta home-cta-secondary btn-3d btn-3d-glass rounded-full border border-white/45 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <span>{bi(content.hero.ctaSecondary)}</span>
               <span className="home-cta-arrow" aria-hidden="true">→</span>
@@ -72,7 +75,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white" aria-label={tc("home.trust1.title")}>
+      <section className="stats-slab bg-white" aria-label={tc("home.trust1.title")}>
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px border-x border-b border-slate-200 bg-slate-200 sm:grid-cols-4">
           {[
             [tc("hero.statPackages"), stats.packages],
@@ -96,21 +99,22 @@ export default async function HomePage() {
           <section>
             <SectionTitle title={tc("home.explore.title")} subtitle={tc("home.explore.subtitle")} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {SERVICE_CATEGORIES.map((s, i) => (
-                <Link
-                  key={s.label}
-                  href={s.href}
-                  className="lift group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-teal-300"
-                >
-                  <span className="text-3xl transition group-hover:scale-110" style={{ display: "inline-block" }}>
-                    {s.icon}
-                  </span>
-                  <h3 className="mt-3 font-bold text-slate-900">{s.label}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{s.blurb}</p>
-                  <span className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-teal-700 group-hover:underline">
-                    {tc("home.browse")} →
-                  </span>
-                </Link>
+              {SERVICE_CATEGORIES.map((s) => (
+                <TiltCard key={s.label} className="h-full rounded-2xl">
+                  <Link
+                    href={s.href}
+                    className="group block h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-teal-300"
+                  >
+                    <span className="tilt-layer-md text-3xl transition group-hover:scale-110" style={{ display: "inline-block" }}>
+                      {s.icon}
+                    </span>
+                    <h3 className="tilt-layer-sm mt-3 font-bold text-slate-900">{s.label}</h3>
+                    <p className="mt-1 text-sm text-slate-600">{s.blurb}</p>
+                    <span className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-teal-700 group-hover:underline">
+                      {tc("home.browse")} →
+                    </span>
+                  </Link>
+                </TiltCard>
               ))}
             </div>
           </section>
@@ -175,12 +179,13 @@ export default async function HomePage() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {cottages.slice(0, 3).map((c, i) => (
                 <Reveal key={c.id} delay={i * 70}>
+                  <TiltCard className="h-full rounded-3xl">
                   <Link
                     href={`/services/cottages/${c.id}`}
-                    className="lift block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+                    className="block h-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
                   >
                     <Img src={c.photos?.[0]} alt={c.name} className="h-44 w-full" />
-                    <div className="p-4">
+                    <div className="tilt-layer-sm p-4">
                       <h3 className="font-bold text-slate-900">{c.name}</h3>
                       <p className="mt-1 text-sm text-slate-600">
                         {c.cottageType} · {c.acType} · {tc("svc.units")} {c.units.length}
@@ -190,6 +195,7 @@ export default async function HomePage() {
                       </p>
                     </div>
                   </Link>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>
@@ -201,7 +207,7 @@ export default async function HomePage() {
 
         {/* =========================== ABOUT ========================== */}
         <Reveal>
-          <section className="grid items-center gap-8 rounded-3xl border border-slate-200 bg-white p-8 lg:grid-cols-[1.1fr_1fr]">
+          <section className="section-depth grid items-center gap-8 rounded-3xl border border-slate-200 bg-white p-8 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <h2 className="shimmer-text text-3xl font-extrabold">{bi(content.about.title)}</h2>
               <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600">{bi(content.about.body)}</p>
@@ -209,15 +215,15 @@ export default async function HomePage() {
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-emerald-800">
                   <span className="pulse-dot" /> {tc("common.liveAvailability")}
                 </span>
-                <Link href="/packages" className="rounded-xl bg-teal-700 px-4 py-2 text-white hover:bg-teal-800">
+                <Link href="/packages" className="btn-3d rounded-xl bg-teal-700 px-4 py-2 text-white hover:bg-teal-800">
                   {tc("nav.bookNow")}
                 </Link>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="gallery-3d grid grid-cols-2 gap-3">
               {content.gallery.slice(0, 4).map((g, i) => (
                 <div key={i} className="overflow-hidden rounded-2xl">
-                  <Img src={g.image} alt={bi(g.caption)} className="lift h-32 w-full" />
+                  <Img src={g.image} alt={bi(g.caption)} className="h-32 w-full" />
                   <p className="mt-1 text-center text-[11px] text-slate-500">{bi(g.caption)}</p>
                 </div>
               ))}
@@ -227,7 +233,7 @@ export default async function HomePage() {
 
         {/* =========================== TRUST ========================== */}
         <Reveal>
-          <section className="grid gap-6 rounded-3xl bg-slate-900 p-8 text-white sm:grid-cols-3">
+          <section className="trust-depth section-depth grid gap-6 rounded-3xl bg-slate-900 p-8 text-white sm:grid-cols-3">
             <div>
               <h3 className="text-lg font-bold text-amber-300">{tc("home.trust1.title")}</h3>
               <p className="mt-2 text-sm text-slate-300">{tc("home.trust1.body")}</p>
@@ -267,12 +273,13 @@ async function FishShopSection() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shops.slice(0, 3).map((shop, i) => (
             <Reveal key={shop.id} delay={i * 70}>
+              <TiltCard className="h-full rounded-3xl">
               <Link
                 href={`/services/fish-shops/${shop.id}`}
-                className="lift block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+                className="block h-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
               >
                 <Img src={shop.photos?.[0]} alt={shop.name} className="h-44 w-full" />
-                <div className="space-y-2 p-4">
+                <div className="tilt-layer-sm space-y-2 p-4">
                   <h3 className="font-bold text-slate-900">{shop.name}</h3>
                   <p className="text-xs text-slate-500">
                     {shop.shopType} · min {shop.minOrderKg} kg{shop.homeDelivery ? " · delivery" : ""}
@@ -289,6 +296,7 @@ async function FishShopSection() {
                   </p>
                 </div>
               </Link>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
