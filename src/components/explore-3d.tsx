@@ -103,9 +103,9 @@ export function Explore3D({
         return;
       }
       const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(0x9fd8cf, 19, 46);
+      scene.fog = new THREE.Fog(0x9fd8cf, 16, 42);
       const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 90);
-      camera.position.set(0, 2.6, 18);
+      camera.position.set(0, 3, 20);
       renderer.setClearColor(0x000000, 0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, finePointer ? 1.75 : 1.5));
       renderer.domElement.setAttribute("aria-hidden", "true");
@@ -141,54 +141,62 @@ export function Explore3D({
       };
 
       /* Rocky gorge */
-      const rockGeo = track(new THREE.DodecahedronGeometry(1, 0));
-      const rockMats = [0x3f6b5c, 0x4d7a63, 0x2f554b, 0x5d7a58].map((color) =>
-        track(new THREE.MeshStandardMaterial({ color, roughness: 0.95, flatShading: true, emissive: 0x0a201c, emissiveIntensity: 0.35 })),
+      const rockGeo = track(new THREE.DodecahedronGeometry(1, 1));
+      const rockMats = [0x5b6b5e, 0x6b7a63, 0x4c5f57, 0x7a7a63, 0x5f6e5a, 0x68705f].map((color) =>
+        track(new THREE.MeshStandardMaterial({ color, roughness: 1, flatShading: true, emissive: 0x0a201c, emissiveIntensity: 0.12 })),
       );
       for (let i = 0; i < 54; i++) {
         const side = i % 2 === 0 ? -1 : 1;
         const depth = rand();
         const rock = new THREE.Mesh(rockGeo, rockMats[i % rockMats.length]);
-        rock.position.set(side * (3.6 + depth * 6 + rand() * 1.8), -3.6 + rand() * 7, -2 - depth * 8);
-        rock.scale.set(1.3 + rand() * 3, 1.8 + rand() * 4, 1.3 + rand() * 2.2);
+        rock.position.set(side * (4.6 + depth * 6.5 + rand() * 1.8), -3.8 + rand() * 6.4, -2.5 - depth * 8);
+        rock.scale.set(0.9 + rand() * 1.9, 1.3 + rand() * 2.7, 0.9 + rand() * 1.6);
         rock.rotation.set(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI);
         world.add(rock);
       }
       for (let i = 0; i < 16; i++) {
         const rock = new THREE.Mesh(rockGeo, rockMats[(i + 1) % rockMats.length]);
-        rock.position.set(-7 + i * 0.95 + rand() * 0.4, 3 + rand() * 2.6, -10.5 - rand() * 2);
-        rock.scale.set(2 + rand() * 2, 3 + rand() * 2.6, 1.6);
+        rock.position.set(-7 + i * 0.95 + rand() * 0.4, 2.4 + rand() * 2.2, -11 - rand() * 2);
+        rock.scale.set(1.4 + rand() * 1.5, 2.1 + rand() * 1.9, 1.3);
         rock.rotation.set(rand(), rand() * Math.PI, rand());
         world.add(rock);
       }
       /* Green tree cones on the banks */
       const treeGeo = track(new THREE.ConeGeometry(0.55, 1.7, 7));
-      const treeMat = track(new THREE.MeshStandardMaterial({ color: 0x1d7a4f, roughness: 0.9, flatShading: true }));
-      for (let i = 0; i < 42; i++) {
+      const treeMats = [0x1d7a4f, 0x2c8a57, 0x17603f, 0x3d9968].map((color) =>
+        track(new THREE.MeshStandardMaterial({ color, roughness: 0.95, flatShading: true })),
+      );
+      for (let i = 0; i < 78; i++) {
         const side = i % 2 === 0 ? -1 : 1;
-        const tree = new THREE.Mesh(treeGeo, treeMat);
-        tree.position.set(side * (4.6 + rand() * 5.5), 1.2 + rand() * 3.4, -3 - rand() * 7);
-        tree.scale.setScalar(0.8 + rand() * 1.3);
+        const tree = new THREE.Mesh(treeGeo, treeMats[i % treeMats.length]);
+        tree.position.set(side * (4.2 + rand() * 6.5), 0.6 + rand() * 3.8, -2.5 - rand() * 8);
+        tree.scale.set(0.7 + rand() * 0.9, 0.9 + rand() * 1.5, 0.7 + rand() * 0.9);
         world.add(tree);
       }
 
       /* Waterfall sheets */
       const makeStreakTexture = () => {
         const canvas = document.createElement("canvas");
-        canvas.width = 128;
+        canvas.width = 256;
         canvas.height = 256;
         const ctx = canvas.getContext("2d");
         if (ctx) {
-          for (let i = 0; i < 150; i++) {
-            const len = 50 + Math.random() * 200;
+          const wash = ctx.createLinearGradient(0, 0, 256, 0);
+          wash.addColorStop(0, "rgba(240,253,255,0)");
+          wash.addColorStop(0.5, "rgba(240,253,255,0.20)");
+          wash.addColorStop(1, "rgba(240,253,255,0)");
+          ctx.fillStyle = wash;
+          ctx.fillRect(0, 0, 256, 256);
+          for (let i = 0; i < 320; i++) {
+            const len = 60 + Math.random() * 190;
             const grad = ctx.createLinearGradient(0, 0, 0, len);
             grad.addColorStop(0, "rgba(255,255,255,0)");
-            grad.addColorStop(0.4, `rgba(240,253,255,${0.65 + Math.random() * 0.35})`);
+            grad.addColorStop(0.4, `rgba(240,253,255,${0.16 + Math.random() * 0.38})`);
             grad.addColorStop(1, "rgba(255,255,255,0)");
             ctx.fillStyle = grad;
             ctx.save();
-            ctx.translate(Math.random() * 128, Math.random() * 256);
-            ctx.fillRect(0, 0, 1.4 + Math.random() * 3, len);
+            ctx.translate(Math.random() * 256, Math.random() * 256);
+            ctx.fillRect(0, 0, 0.6 + Math.random() * 1.3, len);
             ctx.restore();
           }
         }
@@ -199,15 +207,15 @@ export function Explore3D({
       };
       const falls = new THREE.Group();
       const fallSpecs = [
-        { x: 1.6, w: 3.6, h: 10.5, z: -6.6, opacity: 1, speed: 0.6 },
-        { x: 3.9, w: 2.3, h: 9, z: -5.8, opacity: 0.9, speed: 0.8 },
-        { x: -0.2, w: 2, h: 9.4, z: -7.4, opacity: 0.85, speed: 0.5 },
-        { x: 5.7, w: 1.6, h: 7.6, z: -7.2, opacity: 0.75, speed: 0.7 },
-        { x: -2.2, w: 1.3, h: 7, z: -6.4, opacity: 0.7, speed: 0.55 },
+        { x: 1.6, w: 3.2, h: 10, z: -6.6, opacity: 0.82, speed: 0.6 },
+        { x: 3.9, w: 2, h: 8.6, z: -5.8, opacity: 0.72, speed: 0.8 },
+        { x: -0.2, w: 1.8, h: 9, z: -7.4, opacity: 0.68, speed: 0.5 },
+        { x: 5.7, w: 1.4, h: 7.2, z: -7.2, opacity: 0.6, speed: 0.7 },
+        { x: -2.2, w: 1.1, h: 6.6, z: -6.4, opacity: 0.55, speed: 0.55 },
       ];
       for (const spec of fallSpecs) {
         const texture = makeStreakTexture();
-        texture.repeat.set(1.6, 1.4);
+        texture.repeat.set(2.2, 1.25);
         const sheet = new THREE.Mesh(
           track(new THREE.PlaneGeometry(spec.w, spec.h, 1, 12)),
           track(new THREE.MeshBasicMaterial({
@@ -228,10 +236,10 @@ export function Explore3D({
         canvas.height = 256;
         const ctx = canvas.getContext("2d");
         if (ctx) {
-          ctx.fillStyle = "#0e7a6e";
+          ctx.fillStyle = "#0d6e66";
           ctx.fillRect(0, 0, 256, 256);
           for (let i = 0; i < 170; i++) {
-            ctx.strokeStyle = `rgba(190,250,255,${0.12 + Math.random() * 0.38})`;
+            ctx.strokeStyle = `rgba(190,250,255,${0.08 + Math.random() * 0.24})`;
             ctx.lineWidth = 1 + Math.random() * 2.4;
             ctx.beginPath();
             const y = Math.random() * 256;
@@ -277,13 +285,28 @@ export function Explore3D({
         return group;
       };
       const coracles = [
-        makeCoracle(3.6, -3.1, 2.4, 2),
-        makeCoracle(6, -3.3, -2.2, 1.3),
-        makeCoracle(0.8, -3.35, -3.6, 1),
-        makeCoracle(-3.4, -3.3, -1.4, 1.15),
+        makeCoracle(4.7, -3.3, 0.6, 1.25),
+        makeCoracle(6.2, -3.4, -2.4, 1),
+        makeCoracle(0.8, -3.45, -3.8, 0.8),
+        makeCoracle(-3.6, -3.4, -1.8, 0.9),
       ];
 
-      /* Particles: mist, spray, stars/fireflies */
+      /* Particles: mist, spray, stars/fireflies (soft round sprites) */
+      const softTexture = (() => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 64;
+        canvas.height = 64;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, "rgba(255,255,255,1)");
+          grad.addColorStop(0.45, "rgba(255,255,255,0.55)");
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 64, 64);
+        }
+        return track(new THREE.CanvasTexture(canvas));
+      })();
       const makeParticles = (count: number, color: number, size: number, opacity: number, spread: [number, number, number], centre: [number, number, number]) => {
         const positions = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
@@ -294,15 +317,15 @@ export function Explore3D({
         const geometry = track(new THREE.BufferGeometry());
         geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         const material = track(new THREE.PointsMaterial({
-          color, size, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending,
+          color, size, map: softTexture, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending,
         }));
         const points = new THREE.Points(geometry, material);
         world.add(points);
         return points;
       };
-      const mist = makeParticles(finePointer ? 560 : 320, 0xe8fbff, 0.26, 0.55, [15, 6, 6], [1.6, -0.6, -4.5]);
-      const spray = makeParticles(finePointer ? 340 : 200, 0xffffff, 0.13, 0.8, [8, 3.6, 3], [1.8, -2.2, -4.8]);
-      const stars = makeParticles(260, 0xfff7cc, 0.09, 0, [30, 12, 8], [0, 6, -9]);
+      const mist = makeParticles(finePointer ? 560 : 320, 0xe8fbff, 0.38, 0.3, [15, 6, 6], [1.6, -0.6, -4.5]);
+      const spray = makeParticles(finePointer ? 340 : 200, 0xffffff, 0.17, 0.5, [8, 3.6, 3], [1.8, -2.2, -4.8]);
+      const stars = makeParticles(260, 0xfff7cc, 0.13, 0, [30, 12, 8], [0, 6, -9]);
 
       /* Sun / moon disc */
       const sunDisc = new THREE.Mesh(
@@ -377,8 +400,8 @@ export function Explore3D({
         const height = host.clientHeight || 1;
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
-        world.scale.setScalar(camera.aspect > 1.15 ? 1.12 : 0.95);
-        world.position.x = camera.aspect > 1.15 ? 0.6 : 0;
+        world.scale.setScalar(camera.aspect > 1.15 ? 0.92 : 0.8);
+        world.position.x = camera.aspect > 1.15 ? 0.9 : 0;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -404,10 +427,10 @@ export function Explore3D({
         world.rotation.x = view.pitch + view.parY * 0.03;
         const intro = reducedMotion ? 1 : Math.min(1, t / 2.6);
         const ease = 1 - Math.pow(1 - intro, 3);
-        camera.position.z = 18 - ease * 5.5;
+        camera.position.z = 20 - ease * 4.8;
         camera.position.x = view.parX * 0.7 + Math.sin(view.yaw) * 2.2;
-        camera.position.y = 2.6 - ease * 0.8 - view.parY * 0.35 + (reducedMotion ? 0 : Math.sin(t * 0.35) * 0.09);
-        camera.lookAt(0.8, -0.4, -4);
+        camera.position.y = 3 - ease * 0.65 - view.parY * 0.35 + (reducedMotion ? 0 : Math.sin(t * 0.35) * 0.09);
+        camera.lookAt(0.6, -0.25, -4);
         for (const sheet of falls.children) {
           const material = (sheet as import("three").Mesh).material as import("three").MeshBasicMaterial;
           if (material.map && !reducedMotion) material.map.offset.y = -(t * (sheet.userData.speed as number)) % 1;
@@ -557,7 +580,7 @@ export function Explore3D({
           type="button"
           onClick={toggleFilm}
           aria-pressed={film}
-          className="absolute bottom-16 right-4 z-[4] rounded-full bg-white/92 px-4 py-2 text-xs font-bold text-slate-900 shadow-xl backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="watch-film-3d absolute bottom-16 right-4 z-[4] rounded-full bg-white/92 px-4 py-2 text-xs font-bold text-slate-900 shadow-xl backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {film ? `🌊 ${labels.explore3d ?? "Explore in 3D"}` : `🎬 ${labels.watchFilm ?? "Watch film"}`}
         </button>

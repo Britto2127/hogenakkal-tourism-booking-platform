@@ -22,7 +22,7 @@ export async function SiteHeader({ overlay = false }: { overlay?: boolean } = {}
 
   return (
     <header className={overlay ? "site-header-overlay absolute inset-x-0 top-0 z-40 border-b border-white/10 bg-slate-950/30 text-white backdrop-blur-md" : "sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur"}>
-      <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+      <div className="mx-auto flex max-w-[1500px] items-center gap-2 px-3 py-3 sm:px-4 xl:gap-2 2xl:gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-700 text-lg text-white">🌊</span>
           <span className="leading-tight">
@@ -33,18 +33,18 @@ export async function SiteHeader({ overlay = false }: { overlay?: boolean } = {}
           </span>
         </Link>
 
-        <nav className="ml-3 hidden items-center gap-0.5 text-sm font-medium text-slate-700 xl:flex">
+        <nav className="ml-2 hidden items-center gap-0 whitespace-nowrap text-[13px] font-medium text-slate-700 xl:flex 2xl:ml-3 2xl:text-sm">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-lg px-2.5 py-2 hover:bg-slate-100">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-lg px-1.5 py-2 hover:bg-slate-100 2xl:px-2.5">
               {tc(l.key)}
             </Link>
           ))}
-          <Link href="/custom-trip" className="rounded-lg px-2.5 py-2 font-semibold text-amber-700 hover:bg-amber-50">
+          <Link href="/custom-trip" className="whitespace-nowrap rounded-lg px-1.5 py-2 font-semibold text-amber-700 hover:bg-amber-50 2xl:px-2.5">
             {tc("nav.customTrip")}
           </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 text-sm sm:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap text-sm sm:gap-1.5 2xl:gap-2">
           <LanguageToggle current={locale} />
           {session ? (
             <>
@@ -67,18 +67,18 @@ export async function SiteHeader({ overlay = false }: { overlay?: boolean } = {}
             </>
           ) : (
             <>
-              <Link href="/login" className="rounded-xl px-1.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 sm:px-3">
+              <Link href="/login" className="whitespace-nowrap rounded-xl px-1.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 2xl:px-3">
                 {tc("nav.signIn")}
               </Link>
               <Link
                 href="/become-vendor"
-                className="hidden rounded-xl border border-teal-700 px-3 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50 lg:inline"
+                className="hidden whitespace-nowrap rounded-xl border border-teal-700 px-2.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50 min-[1400px]:inline 2xl:px-3"
               >
                 {tc("nav.becomeVendor")}
               </Link>
               <Link
                 href="/packages"
-                className="rounded-xl bg-amber-500 px-2 py-2 text-xs font-bold text-slate-900 hover:bg-amber-400 sm:px-3"
+                className="whitespace-nowrap rounded-xl bg-amber-500 px-2.5 py-2 text-xs font-bold text-slate-900 hover:bg-amber-400 2xl:px-3"
               >
                 {tc("nav.bookNow")}
               </Link>
