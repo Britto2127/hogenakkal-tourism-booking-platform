@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { LoginForm, RegisterForm } from "@/components/auth-forms";
 import { getSession, homePathForRole } from "@/lib/auth";
+import { ExperienceVideo } from "@/components/video-panel";
 
 const DEMO = [
   ["Admin", "admin@hogenakkal.travel", "admin123"],
@@ -24,8 +25,23 @@ export default async function LoginPage({
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main className="mx-auto grid max-w-5xl gap-8 px-4 py-14 lg:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-2">
+        <div className="experience-panel relative min-h-[300px] overflow-hidden rounded-[2rem] bg-[#173c3b] lg:min-h-full">
+          <ExperienceVideo
+            src={register ? "/images/hogenakkal-massage-3d.mp4" : "/images/hogenakkal-cottage-3d.mp4"}
+            poster={register ? "/images/hogenakkal-massage-3d-poster.jpg" : "/images/hogenakkal-cottage-3d-poster.jpg"}
+            className="absolute inset-0"
+            eager
+          />
+          <div className="page-video-scrim pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="hero-copy-3d absolute bottom-0 left-0 p-7 text-white">
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Hogenakkal · 3D</p>
+            <p className="mt-2 max-w-sm text-2xl font-extrabold leading-tight">
+              {register ? "Your Hogenakkal business, beautifully booked." : "Falls, coracles, fish fry & riverside stays."}
+            </p>
+          </div>
+        </div>
+        <div className="auth-3d-card rounded-[2rem] border border-slate-200 bg-white p-7">
           <h1 className="text-2xl font-extrabold text-slate-900">{register ? "Create your account" : "Welcome back"}</h1>
           <p className="mt-1 text-sm text-slate-600">
             {register
@@ -37,7 +53,7 @@ export default async function LoginPage({
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="grid gap-4 lg:col-span-2 sm:grid-cols-2">
           {process.env.NODE_ENV !== "production" ? (
             <div className="rounded-3xl bg-slate-900 p-7 text-slate-200">
               <h2 className="text-lg font-bold text-white">Demo accounts</h2>

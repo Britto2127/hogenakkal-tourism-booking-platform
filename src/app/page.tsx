@@ -9,6 +9,8 @@ import { getLocale, getT } from "@/lib/locale";
 import { getSiteContent } from "@/lib/content";
 import { HeroMedia } from "@/components/hero-media";
 import { TiltCard } from "@/components/tilt-card";
+import { Explore3D } from "@/components/explore-3d";
+import { ExperiencePanel } from "@/components/video-panel";
 
 export default async function HomePage() {
   const [packages, cottages, stats, locale, tc, content] = await Promise.all([
@@ -97,6 +99,74 @@ export default async function HomePage() {
       </section>
 
       <main className="mx-auto max-w-7xl space-y-16 px-4 py-14">
+
+        {/* ============ INTERACTIVE 3D WORLD (Tideline-style) ============ */}
+        <Reveal>
+          <section aria-label={tc("explore3d.title")}>
+            <SectionTitle title={tc("explore3d.title")} subtitle={tc("explore3d.subtitle")} />
+            <Explore3D
+              labels={{
+                drag: tc("explore3d.drag"),
+                morning: tc("explore3d.morning"),
+                sunset: tc("explore3d.sunset"),
+                night: tc("explore3d.night"),
+                coracle: tc("exp.coracle.title"),
+                food: tc("exp.food.title"),
+                massage: tc("exp.massage.title"),
+                stay: tc("exp.stay.title"),
+              }}
+            />
+          </section>
+        </Reveal>
+
+        {/* ================= 3D VIDEO EXPERIENCES ================= */}
+        <Reveal>
+          <section className="space-y-8">
+            <SectionTitle title={tc("exp.title")} subtitle={tc("exp.subtitle")} />
+            <ExperiencePanel
+              id="experience-coracle"
+              src="/images/hogenakkal-coracle-3d.mp4"
+              poster="/images/hogenakkal-coracle-3d-poster.jpg"
+              icon="🚣"
+              title={tc("exp.coracle.title")}
+              body={tc("exp.coracle.body")}
+              ctaLabel={tc("exp.book")}
+              ctaHref="/packages"
+            />
+            <ExperiencePanel
+              id="experience-food"
+              src="/images/hogenakkal-fish-fry-curry-3d.mp4"
+              poster="/images/hogenakkal-fish-fry-curry-3d-poster.jpg"
+              icon="🍽️"
+              title={tc("exp.food.title")}
+              body={tc("exp.food.body")}
+              ctaLabel={tc("exp.book")}
+              ctaHref="/custom-trip"
+              flip
+            />
+            <ExperiencePanel
+              id="experience-stay"
+              src="/images/hogenakkal-cottage-3d.mp4"
+              poster="/images/hogenakkal-cottage-3d-poster.jpg"
+              icon="🏠"
+              title={tc("exp.stay.title")}
+              body={tc("exp.stay.body")}
+              ctaLabel={tc("exp.book")}
+              ctaHref="/services/cottages"
+            />
+            <ExperiencePanel
+              id="experience-massage"
+              src="/images/hogenakkal-massage-3d.mp4"
+              poster="/images/hogenakkal-massage-3d-poster.jpg"
+              icon="💆"
+              title={tc("exp.massage.title")}
+              body={tc("exp.massage.body")}
+              ctaLabel={tc("exp.book")}
+              ctaHref="/services/massage"
+              flip
+            />
+          </section>
+        </Reveal>
         {/* ========================= EXPLORE ========================= */}
         <Reveal>
           <section>

@@ -66,4 +66,20 @@ already in `package.json` (three.js for WebGL, CSS transforms for cards).
 - All 3D motion is disabled under `prefers-reduced-motion`, and no content
   is hidden if JavaScript or WebGL fails.
 
+### Interactive 3D world + experience videos (Tideline-style)
+- `src/components/explore-3d.tsx`: real-time Three.js Hogenakkal gorge
+  (falls, river, coracles, trees, mist) on the homepage. Drag to look
+  around with inertia, Morning/Sunset/Night buttons relight the whole
+  scene, and hotspot buttons jump to the coracle / fish fry & curry /
+  massage / stay video sections. Poster fallback if WebGL fails;
+  static frame under `prefers-reduced-motion`.
+- `src/components/video-panel.tsx`: `ExperienceVideo` (plays only while
+  on screen, poster + reduced-motion safe), `ExperiencePanel` home
+  sections, and `PageVideoHero` header bands. Videos in
+  `public/images/`: coracle, fish fry & curry, cottage and massage
+  (`hogenakkal-*-3d.mp4` + `-poster.jpg`), used on home, `/packages`,
+  `/custom-trip`, `/login` (+register tab) and `/become-vendor`.
+- Dashboards (`/account`, `/vendor`, `/admin`) get clean 3D depth via
+  `.depth-card` on shared `Card`/`Stat` components — no heavy video.
+
 Booking, auth, database, i18n and admin/vendor logic were not changed.

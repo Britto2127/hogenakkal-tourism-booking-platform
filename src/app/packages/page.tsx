@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { PackageCard } from "@/components/package-card";
-import { Empty, SectionTitle } from "@/components/ui";
+import { Empty } from "@/components/ui";
 import { listPackages, listTiers } from "@/lib/queries";
+import { PageVideoHero } from "@/components/video-panel";
 
 export default async function PackagesPage() {
   const [packages, tiers] = await Promise.all([listPackages(true), listTiers()]);
@@ -15,16 +16,19 @@ export default async function PackagesPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
+      <PageVideoHero
+        src="/images/hogenakkal-coracle-3d.mp4"
+        poster="/images/hogenakkal-coracle-3d-poster.jpg"
+        eyebrow="Hogenakkal · 3D"
+        title="Premium Hogenakkal packages"
+        subtitle="Admin-built bundles that combine cottages, boats, coracle rides, oil massage, food preparation, restaurants and approved activities — with backend-calculated pricing."
+        action={
+          <Link href="/packages/compare" className="btn-3d rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300">
+            Compare tiers →
+          </Link>
+        }
+      />
       <main className="mx-auto max-w-7xl space-y-12 px-4 py-10">
-        <SectionTitle
-          title="Premium Hogenakkal packages"
-          subtitle="Admin-built bundles that combine cottages, boats, coracle rides, oil massage, food preparation, restaurants and approved activities — with backend-calculated pricing."
-          action={
-            <Link href="/packages/compare" className="text-sm font-bold text-teal-700 hover:underline">
-              Compare tiers →
-            </Link>
-          }
-        />
 
         {packages.length === 0 ? <Empty>No published packages yet.</Empty> : null}
 

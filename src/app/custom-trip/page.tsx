@@ -1,11 +1,11 @@
 import { SiteFooter, SiteHeader } from "@/components/site";
-import { SectionTitle } from "@/components/ui";
 import { CustomTripWizard, type BuilderOption } from "@/components/booking-forms";
 import { availableServicesForBuilder } from "@/lib/actions/booking";
 import { getSession } from "@/lib/auth";
 import { getLocale, getT } from "@/lib/locale";
 import { pricingRows } from "@/lib/queries";
 import { inr } from "@/lib/format";
+import { PageVideoHero } from "@/components/video-panel";
 
 export default async function CustomTripPage() {
   const [session, services, cfg, locale, tc] = await Promise.all([
@@ -87,16 +87,19 @@ export default async function CustomTripPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
+      <PageVideoHero
+        src="/images/hogenakkal-cottage-3d.mp4"
+        poster="/images/hogenakkal-cottage-3d-poster.jpg"
+        eyebrow="Hogenakkal · 3D"
+        title={tc("nav.customTrip")}
+        subtitle={
+          locale === "ta"
+            ? "படி 1 தங்குமிடம் → படி 2 படகு/பரிசல் → படி 3 மசாஜ் → படி 4 உணவு → படி 5 மீன் → படி 6 செயல்பாடுகள் → படி 7 கூடுதல் சேவைகள் → படி 8 மதிப்பாய்வு & முன்பணம். ஒரே முன்பதிவு, ஒரே QR டிக்கெட்."
+            : "Step 1 stay → Step 2 boat/coracle → Step 3 massage → Step 4 food → Step 5 fish → Step 6 activities → Step 7 add-ons → Step 8 review & pay advance. One booking, one QR ticket."
+        }
+      />
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-10">
-        <SectionTitle
-          title={tc("nav.customTrip")}
-          subtitle={
-            locale === "ta"
-              ? "படி 1 தங்குமிடம் → படி 2 படகு/பரிசல் → படி 3 மசாஜ் → படி 4 உணவு → படி 5 மீன் → படி 6 செயல்பாடுகள் → படி 7 கூடுதல் சேவைகள் → படி 8 மதிப்பாய்வு & முன்பணம். ஒரே முன்பதிவு, ஒரே QR டிக்கெட், ஒவ்வொரு விற்பனையாளருக்கும் தனி சேவை முன்பதிவு."
-              : "Step 1 stay → Step 2 boat/coracle → Step 3 massage → Step 4 food → Step 5 fish → Step 6 activities → Step 7 add-ons → Step 8 review & pay advance. One booking, one QR ticket, individual vendor service bookings generated automatically."
-          }
-        />
-        <div className="rounded-2xl bg-slate-900 px-5 py-4 text-sm text-slate-200">
+        <div className="section-depth rounded-2xl bg-slate-900 px-5 py-4 text-sm text-slate-200">
           {locale === "ta"
             ? `படகு ${inr(1500)}/படகு/மணி · மசாஜ் ${inr(400)}/நபர்/15 நிமிடம் · ஒழுங்குபடுத்தப்பட்ட அடிப்படை விலைகள் நிர்வாகத்தால் கட்டுப்படுத்தப்படுகின்றன.`
             : `Boat ${inr(1500)}/boat/hour · Massage ${inr(400)}/person/15 min · regulated base prices are admin controlled and shown on every line.`}

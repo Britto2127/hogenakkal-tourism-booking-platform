@@ -4,6 +4,7 @@ import { Card, SectionTitle } from "@/components/ui";
 import { PER_BOOKING_FEE, SUBSCRIPTION_PLANS } from "@/lib/billing";
 import { SERVICE_CATEGORIES } from "@/lib/format";
 import { getLocale } from "@/lib/locale";
+import { ExperienceVideo } from "@/components/video-panel";
 
 export default async function BecomeVendorPage() {
   const locale = await getLocale();
@@ -58,15 +59,12 @@ export default async function BecomeVendorPage() {
       <SiteHeader />
 
       {/* hero */}
-      <section className="relative overflow-hidden bg-slate-900">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, #042f2e 0%, #0f766e 45%, #0d5a63 75%, #0b3d47 100%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
+      <section className="relative isolate overflow-hidden bg-slate-900">
+        <div className="absolute inset-0 z-0" aria-hidden="true">
+          <ExperienceVideo src="/images/hogenakkal-fish-fry-curry-3d.mp4" poster="/images/hogenakkal-fish-fry-curry-3d-poster.jpg" eager />
+        </div>
+        <div className="page-video-scrim pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
+        <div className="hero-copy-3d relative z-[2] mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-300 ring-1 ring-white/20">
             {ta ? "விற்பனையாளர் கூட்டாளர் திட்டம்" : "Vendor Partner Programme"}
           </span>

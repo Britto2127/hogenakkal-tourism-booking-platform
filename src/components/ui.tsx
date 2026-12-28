@@ -10,7 +10,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-2xl border border-slate-200 bg-white shadow-sm ${className}`}>{children}</div>
+    <div className={`depth-card rounded-2xl border border-slate-200 bg-white ${className}`}>{children}</div>
   );
 }
 
@@ -26,7 +26,7 @@ export function SectionTitle({
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 [text-shadow:0_2px_0_rgba(20,184,166,0.18)] sm:text-3xl">{title}</h2>
         {subtitle ? <p className="mt-1 max-w-2xl text-sm text-slate-600">{subtitle}</p> : null}
       </div>
       {action}
@@ -248,7 +248,7 @@ export function Stat({
     violet: "from-violet-50 to-white text-violet-900",
   }[tone];
   return (
-    <div className={`rounded-2xl border border-slate-200 bg-gradient-to-br p-4 shadow-sm ${tones}`}>
+    <div className={`depth-card rounded-2xl border border-slate-200 bg-gradient-to-br p-4 ${tones}`}>
       <p className="text-xs font-semibold uppercase tracking-wide opacity-70">{label}</p>
       <p className="mt-1 text-2xl font-bold">{value}</p>
       {hint ? <p className="mt-0.5 text-xs opacity-70">{hint}</p> : null}
