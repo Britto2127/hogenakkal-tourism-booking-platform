@@ -37,10 +37,11 @@ export default async function HomePage() {
         <HeroMedia
           src={content.hero.image}
           alt={bi(content.hero.title)}
-          className="falls-photo absolute inset-0 z-0 h-full w-full opacity-75"
+          className="falls-photo absolute inset-0 z-0 h-full w-full opacity-60"
         />
-        <Hero3D className="absolute inset-0 z-[1]" />
-        <div className="home-hero-scrim pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" />
+        <div className="home-hero-scrim pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
+        {/* 3D scene sits ABOVE the scrim (below the copy) so it is unmistakable */}
+        <Hero3D className="hero-3d-canvas absolute inset-0 z-[2]" />
 
         <div className="relative z-[3] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
           <div className="hero-copy-3d max-w-4xl">

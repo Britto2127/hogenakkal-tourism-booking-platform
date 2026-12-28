@@ -6,9 +6,10 @@ import { useEffect, useRef } from "react";
  * Interactive Three.js hero scene for the homepage.
  *
  * A stylised Hogenakkal gorge — layered rocks, animated waterfall sheets,
- * a river plane, drifting mist and bobbing coracles — rendered on a
- * transparent canvas above the existing hero photo/video, so the photo is
- * always the poster/fallback and the headline/CTAs stay readable on top.
+ * a river plane, drifting mist and bobbing coracles — rendered LARGE and
+ * bright on a transparent canvas above the hero photo/video AND above the
+ * dark scrim, so the 3D scene is unmistakable. The photo is still the
+ * poster/fallback and the headline/CTAs stay readable on top of it all.
  *
  * Performance & accessibility:
  * - three.js is imported lazily inside an effect, so it never blocks LCP.
@@ -52,10 +53,10 @@ export function Hero3D({ className = "" }: { className?: string }) {
       }
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(0x173c3b, 16, 34);
+      scene.fog = new THREE.Fog(0x1d5c55, 19, 44);
 
-      const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 80);
-      camera.position.set(0, 1.6, 15);
+      const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 80);
+      camera.position.set(0, 1.4, 11.5);
 
       renderer.setClearColor(0x000000, 0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, finePointer ? 1.75 : 1.5));
@@ -68,13 +69,17 @@ export function Hero3D({ className = "" }: { className?: string }) {
       const world = new THREE.Group();
       scene.add(world);
 
-      scene.add(new THREE.AmbientLight(0xbfe8df, 1.15));
-      const sun = new THREE.DirectionalLight(0xffe3b3, 2.4);
+      scene.add(new THREE.AmbientLight(0xd8fff2, 1.7));
+      const sun = new THREE.DirectionalLight(0xffe3b3, 3.6);
       sun.position.set(6, 9, 7);
       scene.add(sun);
-      const fill = new THREE.PointLight(0x22d3ee, 18, 30);
+      const fill = new THREE.PointLight(0x22d3ee, 42, 42);
       fill.position.set(-5, 2, 6);
       scene.add(fill);
+      // Cyan rim light from behind the falls so rock edges glow against the photo.
+      const rim = new THREE.DirectionalLight(0x67e8f9, 2.2);
+      rim.position.set(2, 4, -10);
+      scene.add(rim);
 
       const disposables: { dispose: () => void }[] = [];
       const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -84,8 +89,8 @@ export function Hero3D({ className = "" }: { className?: string }) {
 
       /* ---------------- Rocky gorge (layered depth) ---------------- */
       const rockGeo = track(new THREE.DodecahedronGeometry(1, 0));
-      const rockMats = [0x2c4a44, 0x3a5a4e, 0x223d3a, 0x4a5d4a].map((color) =>
-        track(new THREE.MeshStandardMaterial({ color, roughness: 0.95, flatShading: true })),
+      const rockMats = [0x4a7a68, 0x63916f, 0x38655c, 0x86a05e].map((color) =>
+        track(new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true, emissive: 0x0d2b26, emissiveIntensity: 0.55 })),
       );
       // Deterministic pseudo-random so the composition is stable.
       let seed = 42;
@@ -99,11 +104,11 @@ export function Hero3D({ className = "" }: { className?: string }) {
         const depth = rand();
         const rock = new THREE.Mesh(rockGeo, rockMats[i % rockMats.length]);
         rock.position.set(
-          side * (3.4 + depth * 5.5 + rand() * 1.6),
-          -3.4 + rand() * 6.4,
-          -2 - depth * 7,
+          side * (3.1 + depth * 5.5 + rand() * 1.6),
+          -3.6 + rand() * 7,
+          -1.6 - depth * 7,
         );
-        rock.scale.set(1 + rand() * 2.4, 1.4 + rand() * 3.2, 1 + rand() * 1.8);
+        rock.scale.set(1.3 + rand() * 3, 1.8 + rand() * 4, 1.3 + rand() * 2.2);
         rock.rotation.set(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI);
         rocks.add(rock);
       }
@@ -111,7 +116,7 @@ export function Hero3D({ className = "" }: { className?: string }) {
       for (let i = 0; i < 14; i++) {
         const rock = new THREE.Mesh(rockGeo, rockMats[(i + 1) % rockMats.length]);
         rock.position.set(-6 + i * 0.95 + rand() * 0.4, 2.6 + rand() * 2.4, -9.5 - rand() * 2);
-        rock.scale.set(1.6 + rand() * 1.6, 2.4 + rand() * 2.2, 1.4);
+        rock.scale.set(2 + rand() * 2, 3 + rand() * 2.6, 1.7);
         rock.rotation.set(rand(), rand() * Math.PI, rand());
         rocks.add(rock);
       }
@@ -125,17 +130,17 @@ export function Hero3D({ className = "" }: { className?: string }) {
         const ctx = canvas.getContext("2d");
         if (ctx) {
           ctx.clearRect(0, 0, 128, 256);
-          for (let i = 0; i < 90; i++) {
+          for (let i = 0; i < 150; i++) {
             const x = Math.random() * 128;
             const len = 40 + Math.random() * 180;
             const grad = ctx.createLinearGradient(0, 0, 0, len);
             grad.addColorStop(0, "rgba(255,255,255,0)");
-            grad.addColorStop(0.4, `rgba(224,247,250,${0.35 + Math.random() * 0.55})`);
+            grad.addColorStop(0.4, `rgba(240,253,255,${0.65 + Math.random() * 0.35})`);
             grad.addColorStop(1, "rgba(255,255,255,0)");
             ctx.fillStyle = grad;
             ctx.save();
             ctx.translate(x, Math.random() * 256);
-            ctx.fillRect(0, 0, 1 + Math.random() * 2.4, len);
+            ctx.fillRect(0, 0, 1.6 + Math.random() * 3.6, len);
             ctx.restore();
           }
         }
@@ -148,14 +153,15 @@ export function Hero3D({ className = "" }: { className?: string }) {
       const fallsGroup = new THREE.Group();
       const fallTextures: import("three").CanvasTexture[] = [];
       const fallSpecs = [
-        { x: 1.7, w: 2.5, h: 8.6, z: -6.4, opacity: 0.95, speed: 0.55 },
-        { x: 3.6, w: 1.7, h: 7.6, z: -5.6, opacity: 0.8, speed: 0.75 },
-        { x: 0.1, w: 1.4, h: 7.9, z: -7.1, opacity: 0.7, speed: 0.45 },
-        { x: 5.2, w: 1.1, h: 6.4, z: -6.9, opacity: 0.6, speed: 0.65 },
+        { x: 2, w: 3.6, h: 10.5, z: -6.2, opacity: 1, speed: 0.8 },
+        { x: 4.3, w: 2.6, h: 9.4, z: -5.4, opacity: 0.95, speed: 1 },
+        { x: 0, w: 2.1, h: 9.8, z: -7, opacity: 0.9, speed: 0.65 },
+        { x: 6.1, w: 1.8, h: 8.2, z: -6.7, opacity: 0.85, speed: 0.9 },
+        { x: 3.1, w: 1.5, h: 8.8, z: -4.6, opacity: 0.75, speed: 1.15 },
       ];
       for (const spec of fallSpecs) {
         const texture = makeStreakTexture();
-        texture.repeat.set(1.6, 1.4);
+        texture.repeat.set(2, 1.6);
         fallTextures.push(texture);
         const material = track(
           new THREE.MeshBasicMaterial({
@@ -183,10 +189,10 @@ export function Hero3D({ className = "" }: { className?: string }) {
         canvas.height = 256;
         const ctx = canvas.getContext("2d");
         if (ctx) {
-          ctx.fillStyle = "#0d5c57";
+          ctx.fillStyle = "#128277";
           ctx.fillRect(0, 0, 256, 256);
           for (let i = 0; i < 140; i++) {
-            ctx.strokeStyle = `rgba(165,243,252,${0.08 + Math.random() * 0.3})`;
+            ctx.strokeStyle = `rgba(190,250,255,${0.18 + Math.random() * 0.42})`;
             ctx.lineWidth = 1 + Math.random() * 2;
             ctx.beginPath();
             const y = Math.random() * 256;
@@ -208,7 +214,7 @@ export function Hero3D({ className = "" }: { className?: string }) {
           new THREE.MeshStandardMaterial({
             map: riverTexture,
             transparent: true,
-            opacity: 0.92,
+            opacity: 0.97,
             roughness: 0.35,
             metalness: 0.05,
           }),
@@ -221,11 +227,11 @@ export function Hero3D({ className = "" }: { className?: string }) {
       /* ---------------- Coracles ---------------- */
       const coracleBodyGeo = track(new THREE.CylinderGeometry(0.85, 0.62, 0.34, 24, 1, true));
       const coracleFloorGeo = track(new THREE.CircleGeometry(0.66, 24));
-      const coracleRimGeo = track(new THREE.TorusGeometry(0.85, 0.07, 10, 32));
+      const coracleRimGeo = track(new THREE.TorusGeometry(0.85, 0.1, 10, 32));
       const coracleMat = track(
-        new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.85, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({ color: 0xc07f3e, roughness: 0.8, side: THREE.DoubleSide, emissive: 0x3a1e05, emissiveIntensity: 0.5 }),
       );
-      const coracleDarkMat = track(new THREE.MeshStandardMaterial({ color: 0x5d3b21, roughness: 0.9 }));
+      const coracleDarkMat = track(new THREE.MeshStandardMaterial({ color: 0x7a4a22, roughness: 0.85 }));
       const makeCoracle = (x: number, y: number, z: number, scale: number) => {
         const group = new THREE.Group();
         const body = new THREE.Mesh(coracleBodyGeo, coracleMat);
@@ -243,9 +249,10 @@ export function Hero3D({ className = "" }: { className?: string }) {
         return group;
       };
       const coracles = [
-        makeCoracle(3.4, -3.05, 0.6, 1.15),
-        makeCoracle(5.6, -3.2, -2.4, 0.85),
-        makeCoracle(1.2, -3.25, -3.6, 0.65),
+        // One large foreground coracle, bottom-right — impossible to miss.
+        makeCoracle(4.7, -2.95, 2.4, 2),
+        makeCoracle(6.6, -3.15, -1.2, 1.3),
+        makeCoracle(1.9, -3.2, -2.8, 1),
       ];
 
       /* ---------------- Mist + spray particles ---------------- */
@@ -272,9 +279,9 @@ export function Hero3D({ className = "" }: { className?: string }) {
         world.add(points);
         return points;
       };
-      const mist = makeParticles(finePointer ? 420 : 240, 0xe0f7fa, 0.14, 0.5, [13, 5.5, 6], [2.2, -0.6, -4.5]);
-      const spray = makeParticles(finePointer ? 260 : 150, 0xffffff, 0.07, 0.75, [7, 3.4, 3], [2.4, -2.2, -4.8]);
-      const sparkles = makeParticles(90, 0xfbbf24, 0.06, 0.55, [15, 7, 5], [1, 0.6, -2]);
+      const mist = makeParticles(finePointer ? 560 : 320, 0xeafcff, 0.26, 0.8, [14, 6.5, 6], [2.4, -0.4, -4.2]);
+      const spray = makeParticles(finePointer ? 380 : 220, 0xffffff, 0.13, 0.95, [8, 4, 3], [2.6, -2, -4.6]);
+      const sparkles = makeParticles(130, 0xfbbf24, 0.1, 0.8, [16, 8, 5], [1.4, 0.8, -2]);
 
       /* ---------------- Interaction / sizing / loop ---------------- */
       const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -294,15 +301,19 @@ export function Hero3D({ className = "" }: { className?: string }) {
         section.addEventListener("pointerleave", onPointerLeave);
       }
 
+      const base = { x: 1.9, y: 0 };
       const resize = () => {
         const width = host.clientWidth || 1;
         const height = host.clientHeight || 1;
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
-        // Keep the falls/coracle composition on the right on wide screens,
-        // centred (behind the scrim) on narrow ones.
-        world.position.x = camera.aspect > 1.15 ? 1.4 : 0.4;
-        world.position.y = camera.aspect > 1.15 ? 0 : 0.7;
+        // Big composition on the right on wide screens; still large and
+        // right-of-centre on narrow ones so it clears the headline.
+        const wide = camera.aspect > 1.15;
+        base.x = wide ? 1.9 : 1.1;
+        base.y = wide ? 0 : 0.5;
+        world.scale.setScalar(wide ? 1.18 : 1.05);
+        world.position.set(base.x, base.y, 0);
         camera.updateProjectionMatrix();
       };
       resize();
@@ -319,11 +330,15 @@ export function Hero3D({ className = "" }: { className?: string }) {
         pointer.x += (pointer.tx - pointer.x) * 0.045;
         pointer.y += (pointer.ty - pointer.y) * 0.045;
 
-        world.rotation.y = pointer.x * 0.14 + Math.sin(t * 0.12) * 0.03;
-        world.rotation.x = -pointer.y * 0.05;
-        camera.position.x = pointer.x * 0.9;
-        camera.position.y = 1.6 - pointer.y * 0.45 + Math.sin(t * 0.35) * 0.08;
-        camera.lookAt(1.6, -0.3, -4);
+        // Strong mouse parallax plus a continuous idle sway, so the 3D
+        // motion is obvious even before the visitor moves the mouse.
+        world.rotation.y = pointer.x * 0.3 + Math.sin(t * 0.28) * 0.08;
+        world.rotation.x = -pointer.y * 0.12 + Math.cos(t * 0.22) * 0.025;
+        world.position.x = base.x + Math.sin(t * 0.18) * 0.22;
+        world.position.y = base.y + Math.sin(t * 0.4) * 0.14;
+        camera.position.x = pointer.x * 1.9;
+        camera.position.y = 1.4 - pointer.y * 0.9 + Math.sin(t * 0.45) * 0.16;
+        camera.lookAt(1.9, -0.3, -4);
 
         for (const sheet of fallsGroup.children) {
           const material = (sheet as import("three").Mesh).material as import("three").MeshBasicMaterial;
@@ -334,7 +349,7 @@ export function Hero3D({ className = "" }: { className?: string }) {
 
         for (const coracle of coracles) {
           const { baseY, phase, spin } = coracle.userData as { baseY: number; phase: number; spin: number };
-          coracle.position.y = baseY + Math.sin(t * 1.15 + phase) * 0.09;
+          coracle.position.y = baseY + Math.sin(t * 1.15 + phase) * 0.16;
           coracle.rotation.y = t * spin + phase;
           coracle.rotation.z = Math.sin(t * 0.9 + phase) * 0.045;
           coracle.rotation.x = Math.cos(t * 0.8 + phase) * 0.035;

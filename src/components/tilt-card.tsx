@@ -17,7 +17,7 @@ import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "r
 export function TiltCard({
   children,
   className = "",
-  max = 7,
+  max = 12,
 }: {
   children: ReactNode;
   className?: string;
