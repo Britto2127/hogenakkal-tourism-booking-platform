@@ -111,7 +111,7 @@ export const SERVICE_META: Record<PrimaryServiceType, ServiceMeta> = {
     label: "Food Preparation",
     icon: "🍛",
     blurb: "Fresh fish curry cooked on the riverside by local cooks",
-    href: "/services/restaurants",
+    href: "/services/food-preparation",
     vendorRole: "FOOD_PROVIDER",
     vendorLabel: "Food Provider",
   },

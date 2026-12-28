@@ -37,7 +37,7 @@ export default async function HomePage() {
           drag to look around, Morning/Sunset/Night relights the scene,
           hotspots jump to experiences, Watch film swaps in the hero
           video. Poster shows until WebGL is ready / if it fails. */}
-      <section aria-label={tc("explore3d.title")} className="relative">
+      <section id="top" aria-label={tc("explore3d.title")} className="relative scroll-mt-0">
         <Explore3D
           variant="hero"
           filmSrc={content.hero.image.endsWith(".mp4") ? content.hero.image : "/images/hogenakkal-hero-3d.mp4"}
@@ -115,7 +115,7 @@ export default async function HomePage() {
             <SectionTitle title={tc("journey.title")} subtitle={tc("journey.subtitle")} />
             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { n: "1", icon: "🌊", title: tc("journey.step1.title"), body: tc("journey.step1.body"), href: "#journey" },
+                { n: "1", icon: "🌊", title: tc("journey.step1.title"), body: tc("journey.step1.body"), href: "#top" },
                 { n: "2", icon: "🚣", title: tc("journey.step2.title"), body: tc("journey.step2.body"), href: "#experience-coracle" },
                 { n: "3", icon: "🎬", title: tc("journey.step3.title"), body: tc("journey.step3.body"), href: "#experiences" },
                 { n: "4", icon: "🎟️", title: tc("journey.step4.title"), body: tc("journey.step4.body"), href: "/packages" },
@@ -153,7 +153,7 @@ export default async function HomePage() {
               title={tc("exp.coracle.title")}
               body={tc("exp.coracle.body")}
               ctaLabel={tc("exp.book")}
-              ctaHref="/packages"
+              ctaHref="/services/boats"
             />
             <ExperiencePanel
               id="experience-food"
@@ -163,7 +163,7 @@ export default async function HomePage() {
               title={tc("exp.food.title")}
               body={tc("exp.food.body")}
               ctaLabel={tc("exp.book")}
-              ctaHref="/custom-trip"
+              ctaHref="/services/restaurants"
               flip
             />
             <ExperiencePanel

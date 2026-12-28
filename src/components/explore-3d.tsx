@@ -97,20 +97,34 @@ export function Explore3D({
   const applyModeRef = useRef<((mode: TimeMode) => void) | null>(null);
   const [mode, setMode] = useState<TimeMode>("morning");
   const [ready, setReady] = useState(false);
-  const [film, setFilm] = useState(false);
-  const filmRef = useRef(false);
-  const toggleFilm = () => {
-    setFilm((v) => {
-      filmRef.current = !v;
-      return !v;
-    });
+  // Main hero opens with the cinematic film playing full-screen;
+  // the interactive 3D world is one obvious tap away.
+  const [film, setFilm] = useState(isHero && Boolean(filmSrc));
+  const filmRef = useRef(isHero && Boolean(filmSrc));
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const setFilmMode = (next: boolean) => {
+    filmRef.current = next;
+    setFilm(next);
   };
 
   const chooseMode = (next: TimeMode) => {
     setMode(next);
     modeRef.current = next;
     applyModeRef.current?.(next);
+    // Time-of-day relights the 3D world, so switch to it.
+    if (filmRef.current) setFilmMode(false);
   };
+
+  // Only one heavy media plays at a time; reduced-motion keeps poster.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!film || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+    } else {
+      void video.play().catch(() => undefined);
+    }
+  }, [film]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -1036,6 +1050,7 @@ export function Explore3D({
       <div ref={hostRef} aria-hidden="true" className="hero-3d-canvas pointer-events-none absolute inset-0 z-[1]" />
       {film && filmSrc ? (
         <video
+          ref={videoRef}
           src={filmSrc}
           poster="/images/hogenakkal-hero-3d-poster.jpg"
           autoPlay
@@ -1069,14 +1084,32 @@ export function Explore3D({
       </div>
 
       {isHero && filmSrc ? (
-        <button
-          type="button"
-          onClick={toggleFilm}
-          aria-pressed={film}
-          className="watch-film-3d absolute bottom-16 right-4 z-[4] rounded-full bg-white/92 px-4 py-2 text-xs font-bold text-slate-900 shadow-xl backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        <div
+          role="group"
+          aria-label="Hero view"
+          className="absolute bottom-20 left-1/2 z-[4] flex -translate-x-1/2 gap-1.5 rounded-full bg-slate-950/55 p-1.5 shadow-2xl backdrop-blur sm:left-auto sm:right-4 sm:translate-x-0"
         >
-          {film ? `🌊 ${labels.explore3d ?? "Explore in 3D"}` : `🎬 ${labels.watchFilm ?? "Watch film"}`}
-        </button>
+          <button
+            type="button"
+            onClick={() => setFilmMode(true)}
+            aria-pressed={film}
+            className={`watch-film-3d whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              film ? "bg-amber-400 text-slate-950" : "bg-white/92 text-slate-900 hover:scale-105"
+            }`}
+          >
+            🎬 {labels.watchFilm ?? "Watch film"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilmMode(false)}
+            aria-pressed={!film}
+            className={`watch-film-3d whitespace-nowrap rounded-full px-5 py-3 text-sm font-extrabold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              !film ? "bg-amber-400 text-slate-950" : "bg-white/92 text-slate-900 hover:scale-105"
+            }`}
+          >
+            🌊 {labels.explore3d ?? "Explore in 3D"}
+          </button>
+        </div>
       ) : null}
 
       {/* Hotspots */}
@@ -1091,9 +1124,11 @@ export function Explore3D({
         </Link>
       ))}
 
-      <p className="pointer-events-none absolute bottom-4 left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/50 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur">
-        ↔ {labels.drag}
-      </p>
+      {!film ? (
+        <p className="pointer-events-none absolute bottom-4 left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/50 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          ↔ {labels.drag}
+        </p>
+      ) : null}
       {isHero && labels.scroll ? (
         <Link
           href="#journey"
