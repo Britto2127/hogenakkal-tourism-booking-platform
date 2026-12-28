@@ -43,7 +43,7 @@ function getEmbedUrl(src: string) {
 export function HeroMedia({
   src,
   alt,
-  poster = "/images/hogenakkal-falls-panorama.jpg",
+  poster = "/images/hogenakkal-hero-3d-poster.jpg",
   className = "",
 }: HeroMediaProps) {
   const embedUrl = getEmbedUrl(src);

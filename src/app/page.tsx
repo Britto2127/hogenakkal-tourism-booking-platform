@@ -8,7 +8,6 @@ import { SERVICE_CATEGORIES, inr } from "@/lib/format";
 import { getLocale, getT } from "@/lib/locale";
 import { getSiteContent } from "@/lib/content";
 import { HeroMedia } from "@/components/hero-media";
-import { Hero3D } from "@/components/hero-3d";
 import { TiltCard } from "@/components/tilt-card";
 
 export default async function HomePage() {
@@ -34,16 +33,19 @@ export default async function HomePage() {
 
       {/* ============================ HERO ============================ */}
       <section className="home-hero relative isolate flex overflow-hidden bg-[#173c3b] text-white">
+        {/* Cinematic 3D hero video at full opacity (poster shows first /
+            for reduced-motion). The earlier Three.js Hero3D overlay was
+            removed so the falls/coracles don't double up; card tilt 3D
+            below remains. Component kept in src/components/hero-3d.tsx. */}
         <HeroMedia
           src={content.hero.image}
           alt={bi(content.hero.title)}
-          className="falls-photo absolute inset-0 z-0 h-full w-full opacity-60"
+          poster="/images/hogenakkal-hero-3d-poster.jpg"
+          className="absolute inset-0 z-0 h-full w-full"
         />
         <div className="home-hero-scrim pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
-        {/* 3D scene sits ABOVE the scrim (below the copy) so it is unmistakable */}
-        <Hero3D className="hero-3d-canvas absolute inset-0 z-[2]" />
 
-        <div className="relative z-[3] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
+        <div className="relative z-[2] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
           <div className="hero-copy-3d max-w-4xl">
           <span className="reveal reveal-1 inline-flex border-l-2 border-amber-300 pl-3 text-xs font-semibold uppercase text-white">
             {bi(content.hero.badge)}

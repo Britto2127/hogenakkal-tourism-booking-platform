@@ -47,7 +47,10 @@ const b = (en: string, ta: string): Bi => ({ en, ta });
 /** Defaults are only used until an admin saves content – everything is editable. */
 export const DEFAULT_CONTENT: SiteContent = {
   hero: {
-    image: "/images/hogenakkal-falls-panorama.jpg",
+    // Cinematic 3D hero video (muted, looping); poster is
+    // /images/hogenakkal-hero-3d-poster.jpg. Admin can override with any
+    // image / MP4 / WebM / YouTube / Vimeo URL in Admin > Content.
+    image: "/images/hogenakkal-hero-3d.mp4",
     badge: b("Niagara of India · Dharmapuri, Tamil Nadu", "இந்தியாவின் நயாகரா · தர்மபுரி, தமிழ்நாடு"),
     title: b(
       "Book your Hogenakkal escape",

@@ -28,9 +28,9 @@ export default async function AdminContentPage() {
                 name="hero_image"
                 defaultValue={content.hero.image}
                 className="mt-3"
-                hint="Use an image, MP4/WebM/Ogg file, or YouTube/Vimeo link. Example: /images/hogenakkal-falls.mp4"
+                hint="Use an image, MP4/WebM/Ogg file, or YouTube/Vimeo link. Default 3D hero video: /images/hogenakkal-hero-3d.mp4"
               />
-              <p className="mt-3 text-xs text-slate-600">Videos play muted and loop. The falls image remains as the poster.</p>
+              <p className="mt-3 text-xs text-slate-600">Videos play muted and loop. The 3D hero poster image shows before the video loads and for reduced-motion visitors.</p>
             </div>
             <div className="space-y-3">
               <Field label="Badge (English)" name="hero_badge_en" defaultValue={content.hero.badge.en} />

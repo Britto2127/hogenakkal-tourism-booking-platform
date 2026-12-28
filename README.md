@@ -33,21 +33,18 @@ The homepage now has a genuinely 3D-feeling, performant design layer.
 No new dependencies were added — it uses the `three` and `gsap` packages
 already in `package.json` (three.js for WebGL, CSS transforms for cards).
 
-### Interactive Three.js hero (`src/components/hero-3d.tsx`)
-- Stylised Hogenakkal gorge rendered in WebGL on a transparent canvas
-  above the existing hero photo/video: layered rocky cliffs, animated
-  waterfall sheets, a moving river surface, drifting mist/spray particles,
-  floating coracles that bob and slowly spin, depth fog and warm lighting.
-- Mouse parallax (camera + scene tilt) with gentle idle motion. The canvas
-  is `pointer-events: none` and `aria-hidden`, so headline, CTAs and links
-  stay readable and fully clickable/tappable on top of the scrim.
-- three.js is imported lazily in an effect, so it does not block first
-  paint/LCP; the existing photo/video is the poster and fallback.
-- Pixel ratio is capped (1.75 desktop / 1.5 touch), rendering pauses when
-  the hero is off-screen or the tab is hidden, resize is handled, and all
-  geometries/materials/textures are disposed on unmount.
-- `prefers-reduced-motion` renders one static frame; if WebGL is
-  unavailable the canvas removes itself and the photo hero shows as before.
+### Cinematic 3D hero video (`public/images/hogenakkal-hero-3d.mp4`)
+- The homepage hero background is a 16:9, 10s, silent, loop-friendly 3D
+  video of Hogenakkal Falls (waterfalls, mist, emerald river, coracles,
+  slow cinematic push-in), shown at full opacity with
+  `hogenakkal-hero-3d-poster.jpg` as poster. It autoplays muted /
+  playsInline / loop via `HeroMedia`; under `prefers-reduced-motion`
+  the video is hidden and the poster shows instead.
+- It is the `DEFAULT_CONTENT` hero media in `src/lib/content.ts`; an
+  admin-saved hero image/video URL (Admin > Content) overrides it.
+- The earlier interactive Three.js hero (`src/components/hero-3d.tsx`)
+  is kept in the codebase but no longer overlaid on the hero, so the
+  falls/coracles don't double up over the video.
 
 ### 3D tilt cards (`src/components/tilt-card.tsx`)
 - Reusable pointer-tracked tilt wrapper: rotateX/rotateY with a moving
